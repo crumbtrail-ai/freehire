@@ -20,7 +20,11 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/hire ./cmd/server
  && CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/ \
       ./cmd/ingest ./cmd/enrich ./cmd/reindex ./cmd/tg-ingest ./cmd/tg-extract \
       ./cmd/backfill-derive ./cmd/liveness ./cmd/notify ./cmd/import-collections \
-      ./cmd/recount-companies ./cmd/migrate
+      ./cmd/recount-companies ./cmd/migrate \
+      ./cmd/add-board ./cmd/search-drain ./cmd/changes-webhook ./cmd/message-notify \
+      ./cmd/remind ./cmd/nudge ./cmd/mentorship-remind ./cmd/embed \
+      ./cmd/promote-copies ./cmd/rollup-stats ./cmd/rollup-facets ./cmd/rollup-company \
+      ./cmd/onboarding ./cmd/reindex-companies ./cmd/build-suggestions ./cmd/cv-lifecycle-mail
 
 # --- typst stage: fetch the pinned, statically-linked typst binary used to render CV
 # PDFs (internal/cv). The musl build is fully static, so it runs on distroless/static;
@@ -54,6 +58,8 @@ RUN apt-get update \
  && useradd --system --uid 65532 --gid nonroot --home-dir /app nonroot \
  && pdftotext -v
 COPY --from=build /out/hire /out/ingest /out/enrich /out/reindex /out/tg-ingest /out/tg-extract /out/backfill-derive /out/liveness /out/notify /out/import-collections /out/recount-companies /out/migrate /app/
+# The rest of the schedule, for a single-host installation (deploy/selfhost/worker.sh).
+COPY --from=build /out/add-board /out/search-drain /out/changes-webhook /out/message-notify /out/remind /out/nudge /out/mentorship-remind /out/embed /out/promote-copies /out/rollup-stats /out/rollup-facets /out/rollup-company /out/onboarding /out/reindex-companies /out/build-suggestions /out/cv-lifecycle-mail /app/
 # The migration runner reads its *.sql files from the image (WORKDIR /app, default
 # -dir migrations), so /app/migrate works the same as `go run ./cmd/migrate` on the host.
 COPY --from=build /src/migrations /app/migrations
