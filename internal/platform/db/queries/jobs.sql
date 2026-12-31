@@ -320,7 +320,7 @@ SELECT estimate_open_jobs()::bigint;
 SELECT *
 FROM jobs_read
 WHERE company_slug = $1 AND closed_at IS NULL AND duplicate_of IS NULL AND NOT is_private
-ORDER BY created_at DESC, id DESC
+ORDER BY posted_at DESC NULLS LAST, id DESC
 LIMIT $2 OFFSET $3;
 
 -- name: ListClosedJobsByCompany :many
