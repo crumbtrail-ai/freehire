@@ -11,7 +11,6 @@ import (
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/engage/report"
-	"github.com/strelov1/freehire/internal/platform/db"
 )
 
 // reportJobToolName is the MCP tool that files a job report.
@@ -65,7 +64,7 @@ func (h *assistantHandlers) reportMCPTools() []assistant.Tool {
 			if h.reports == nil {
 				return nil, fiber.NewError(fiber.StatusServiceUnavailable, "job reports are not available")
 			}
-			jobID, err := h.reports.queries.GetJobIDBySlug(ctx, db.GetJobIDBySlugParams{PublicSlug: in.Slug, CallerID: userID})
+			jobID, err := h.reports.queries.GetJobIDBySlug(ctx, in.Slug)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return nil, jobNotFound(in.Slug)
 			}
