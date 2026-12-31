@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "meant": [
+    {
+      "because": "A company page shows its newest postings first",
+      "at": {
+        "GET /api/v1/companies/*": [
+          "data.jobs (order)",
+          "data.jobs[]"
+        ],
+        "GET /api/v1/companies/kumquat": [
+          "data.jobs[]"
+        ]
+      }
+    }
+  ]
+}
