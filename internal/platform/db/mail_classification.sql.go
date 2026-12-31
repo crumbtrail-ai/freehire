@@ -20,7 +20,7 @@ WITH prior AS (
      WHERE user_id = $3::bigint AND job_id = $4::bigint
        AND stage IS DISTINCT FROM $5::text
        AND EXISTS (SELECT 1 FROM emails em WHERE em.id = $2::bigint AND em.user_id = applications.user_id AND em.direction = 'incoming')
-    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at
+    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at, notes_updated_at
 )
 INSERT INTO application_events (user_id, application_id, job_id, company_slug, kind, signal, occurred_at, source)
 SELECT u.user_id, u.id, u.job_id, u.company_slug, 'stage_set', u.stage, em.received_at, $1::text

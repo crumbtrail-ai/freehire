@@ -245,9 +245,11 @@ WITH prior AS (
 ), upd AS (
     UPDATE applications
        SET stage = COALESCE($3, applications.stage),
-           notes = COALESCE($4, applications.notes)
+           notes = COALESCE($4, applications.notes),
+           notes_updated_at = CASE WHEN $4::text IS DISTINCT FROM applications.notes AND $4::text IS NOT NULL
+                                   THEN now() ELSE applications.notes_updated_at END
      WHERE applications.id = $1 AND applications.user_id = $2
-    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at
+    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at, notes_updated_at
 ), event AS (
     -- job_id and company_slug come off the application, not off a posting: this row may
     -- have no posting at all, and the employer is denormalised here for that reason.

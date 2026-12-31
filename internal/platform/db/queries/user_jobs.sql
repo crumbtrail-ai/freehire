@@ -204,11 +204,14 @@ WITH prior AS (
 ), upsert AS (
     -- applied_at is deliberately not set: setting a stage is not applying, and a
     -- record with no date reads as "tracked, not recorded as applied" (0065).
-    INSERT INTO applications (user_id, job_id, company_slug, role_title, stage, notes)
-    SELECT sqlc.arg(user_id), sqlc.arg(job_id)::bigint, j.company_slug, j.title, sqlc.narg(stage), sqlc.narg(notes) FROM jobs j WHERE j.id = sqlc.arg(job_id)::bigint::bigint
+    INSERT INTO applications (user_id, job_id, company_slug, role_title, stage, notes, notes_updated_at)
+    SELECT sqlc.arg(user_id), sqlc.arg(job_id)::bigint, j.company_slug, j.title, sqlc.narg(stage), sqlc.narg(notes),
+           CASE WHEN sqlc.narg(notes)::text IS NOT NULL THEN now() END FROM jobs j WHERE j.id = sqlc.arg(job_id)::bigint::bigint
     ON CONFLICT (user_id, job_id) WHERE job_id IS NOT NULL
     DO UPDATE SET stage = COALESCE(EXCLUDED.stage, applications.stage),
-                  notes = COALESCE(EXCLUDED.notes, applications.notes)
+                  notes = COALESCE(EXCLUDED.notes, applications.notes),
+                  notes_updated_at = CASE WHEN EXCLUDED.notes IS DISTINCT FROM applications.notes AND EXCLUDED.notes IS NOT NULL
+                                          THEN now() ELSE applications.notes_updated_at END
     RETURNING *
 ), event AS (
     -- The event names the application, like every other kind does. Resolved through the
