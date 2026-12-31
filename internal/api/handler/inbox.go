@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 	"net/url"
 	"strconv"
 
@@ -10,6 +9,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/application/inbox"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -139,7 +139,7 @@ func (h *inboxHandlers) GetEmail(ctx context.Context, params apigen.GetEmailPara
 		return nil, err // pgx.ErrNoRows → 404 via the central error handler
 	}
 	if err := h.queries.MarkEmailRead(ctx, db.MarkEmailReadParams{ID: msg.ID, UserID: userID}); err != nil {
-		log.Printf("inbox: mark read user=%d email=%d: %v", userID, msg.ID, err)
+		applog.Printf("inbox: mark read user=%d email=%d: %v", userID, msg.ID, err)
 	}
 	return &apigen.GetEmailOK{Data: bodyOf(msg)}, nil
 }

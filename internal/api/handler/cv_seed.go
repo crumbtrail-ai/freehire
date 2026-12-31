@@ -2,10 +2,10 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/strelov1/freehire/internal/candidate/experience"
 	"github.com/strelov1/freehire/internal/candidate/resumeextract"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -65,7 +65,7 @@ func (s bankedSeeder) Structured(ctx context.Context, userID int64) (resumeextra
 	if s.bank != nil {
 		hist, err := s.bank.SeedHistory(ctx, userID)
 		if err != nil {
-			log.Printf("cv seed work history: user %d: %v", userID, err)
+			applog.Printf("cv seed work history: user %d: %v", userID, err)
 			st.Experience = structureExperience
 			st.Projects = structureProjects
 		} else {

@@ -3,11 +3,11 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"slices"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -333,7 +333,7 @@ func lastUserText(transcript []assistant.Message) string {
 func (h *assistantHandlers) userLanguage(ctx context.Context, userID int64) string {
 	lang, err := h.queries.GetUserLanguage(ctx, userID)
 	if err != nil {
-		log.Printf("assistant: language for user %d: %v", userID, err)
+		applog.Printf("assistant: language for user %d: %v", userID, err)
 		return "en"
 	}
 	return lang

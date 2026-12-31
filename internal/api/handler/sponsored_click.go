@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 	"time"
 
@@ -12,6 +11,7 @@ import (
 	"github.com/strelov1/freehire/internal/engage/sponsored"
 	"github.com/strelov1/freehire/internal/job/jobview"
 	"github.com/strelov1/freehire/internal/job/outboundurl"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/tracerlink"
 )
@@ -102,7 +102,7 @@ func (s *sponsoredClicks) handle(c *fiber.Ctx) error {
 	}
 	if _, err := s.charger.Charge(ctx, claims.CampaignID, click, now); err != nil && !errors.Is(err, context.Canceled) {
 		// The seeker still gets to the job.
-		log.Printf("sponsored: charge campaign %d: %v", claims.CampaignID, err)
+		applog.Printf("sponsored: charge campaign %d: %v", claims.CampaignID, err)
 	}
 	return s.redirect(c, target)
 }

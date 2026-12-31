@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"io"
-	"log"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
 
 	"github.com/strelov1/freehire/internal/ai/plan"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // transcriber is internal/ai/speech seen from here. An interface so the handler's tests
@@ -113,7 +113,7 @@ func (h *speechHandlers) chargeTranscription(c *fiber.Ctx, userID int64) (ref st
 	case isRefusal(err):
 		return "", true, refuse(c, d)
 	default:
-		log.Printf("plan: charging a transcription for user %d: %v", userID, err)
+		applog.Printf("plan: charging a transcription for user %d: %v", userID, err)
 		return "", false, nil
 	}
 }
@@ -131,7 +131,7 @@ func (h *speechHandlers) releaseTranscription(_ *fiber.Ctx, userID int64, ref st
 	ctx, cancel := context.WithTimeout(context.Background(), turnReleaseTimeout)
 	defer cancel()
 	if err := h.plans.Release(ctx, userID, plan.FeatureDictation, ref); err != nil {
-		log.Printf("plan: releasing a transcription for user %d: %v", userID, err)
+		applog.Printf("plan: releasing a transcription for user %d: %v", userID, err)
 	}
 }
 

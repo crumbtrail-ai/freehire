@@ -3,11 +3,11 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 
 	"github.com/strelov1/freehire/internal/ingest/contribution"
 	"github.com/strelov1/freehire/internal/ingest/linkimport"
 	"github.com/strelov1/freehire/internal/ingest/sources"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -77,7 +77,7 @@ func (s *intakeService) Resolve(ctx context.Context, userID int64, pageURL, surf
 	})
 	if err != nil {
 		// A transient fetch or parse failure, not a verdict on the page.
-		log.Printf("intake: import %s: %v", pageURL, err)
+		applog.Printf("intake: import %s: %v", pageURL, err)
 	}
 	companySlug, novel, err := s.record(ctx, userID, pageURL, surface, intake)
 	if err != nil {
@@ -127,7 +127,7 @@ func (s *intakeService) companyAlreadyCarried(ctx context.Context, res linkimpor
 		ExternalID:  res.ExternalID,
 	})
 	if err != nil {
-		log.Printf("intake: company coverage for %s: %v", res.CompanySlug, err)
+		applog.Printf("intake: company coverage for %s: %v", res.CompanySlug, err)
 		return ""
 	}
 	if !carried {

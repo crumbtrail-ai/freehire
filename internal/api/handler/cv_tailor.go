@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"log"
 	"strings"
 
 	"github.com/go-faster/jx"
@@ -12,6 +11,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -69,7 +69,7 @@ func (h *cvHandlers) TailorCV(ctx context.Context, req *apigen.CvTailorRequest) 
 	// Best-effort: a failure (e.g. a role over the bullet cap) must not block bootstrap;
 	// Tailor falls back to the base as it stands.
 	if err := h.reseedBaseIfStaleVsUpload(ctx, userID, baseID); err != nil {
-		log.Printf("cv: base refresh before tailor bootstrap user=%d: %v", userID, err)
+		applog.Printf("cv: base refresh before tailor bootstrap user=%d: %v", userID, err)
 	}
 	base, tailored, justCreated, err := h.cvStore.Tailor(ctx, userID, job.ID, baseID, tailoredCVTitle(job.Title), h.seedSource(), skilltag.PreferredFromText(job.Description))
 	if errors.Is(err, cv.ErrNoResume) {
@@ -81,7 +81,7 @@ func (h *cvHandlers) TailorCV(ctx context.Context, req *apigen.CvTailorRequest) 
 	// Heal empty header fields on existing copies the same way GetCV does.
 	if trec, gerr := h.cvStore.Get(ctx, tailored.ID, userID); gerr == nil {
 		if _, herr := h.healRecordHeader(ctx, userID, trec); herr != nil {
-			log.Printf("cv: healing tailored header on tailor %s: %v", tailored.ID, herr)
+			applog.Printf("cv: healing tailored header on tailor %s: %v", tailored.ID, herr)
 		}
 	}
 	h.healBaseHeaderIfNeeded(ctx, userID)
@@ -89,7 +89,7 @@ func (h *cvHandlers) TailorCV(ctx context.Context, req *apigen.CvTailorRequest) 
 	// returns the EXISTING copy on a reload, which must not get a second milestone.
 	if justCreated {
 		if _, err := h.editor.Seed(ctx, tailored.ID, userID, "Created from your base CV"); err != nil {
-			log.Printf("cv: seeding the revision history for %s: %v", tailored.ID, err)
+			applog.Printf("cv: seeding the revision history for %s: %v", tailored.ID, err)
 		}
 	}
 	// A reload re-runs this request and reaches the existing CV (Tailor is idempotent per
@@ -112,7 +112,7 @@ func (h *cvHandlers) TailorCV(ctx context.Context, req *apigen.CvTailorRequest) 
 	// surfaced: the workspace already exists and is usable.
 	if justStarted {
 		if _, err := h.plans.StartSession(ctx, userID, sessionID); err != nil {
-			log.Printf("plan: charging a tailoring session user=%d session=%s: %v", userID, sessionID, err)
+			applog.Printf("plan: charging a tailoring session user=%d session=%s: %v", userID, sessionID, err)
 		}
 	}
 	// Place the vacancy on the Tracking Kanban: board columns show only staged rows, so a
@@ -121,7 +121,7 @@ func (h *cvHandlers) TailorCV(ctx context.Context, req *apigen.CvTailorRequest) 
 	// Best-effort: the CV and session already exist.
 	if h.jobs != nil {
 		if err := h.jobs.EnsureOnBoard(ctx, userID, job.ID); err != nil {
-			log.Printf("cv: placing vacancy on board after tailor user=%d job=%d: %v", userID, job.ID, err)
+			applog.Printf("cv: placing vacancy on board after tailor user=%d job=%d: %v", userID, job.ID, err)
 		}
 	}
 	// The analysis is the fit-analysis package's own type, shared with the match surface and
@@ -171,7 +171,7 @@ func (h *cvHandlers) tailoringRefusal(ctx context.Context, userID, jobID int64) 
 	}
 	st, err := h.plans.Standing(ctx, userID, plan.FeatureTailor)
 	if err != nil {
-		log.Printf("plan: tailoring standing for user %d: %v", userID, err)
+		applog.Printf("plan: tailoring standing for user %d: %v", userID, err)
 		return nil
 	}
 	if !st.Refuses() {
@@ -182,7 +182,7 @@ func (h *cvHandlers) tailoringRefusal(ctx context.Context, userID, jobID int64) 
 	}); err == nil {
 		return nil // already tailored for this vacancy: returning to it is free
 	} else if !errors.Is(err, pgx.ErrNoRows) {
-		log.Printf("cv: looking up an existing tailored CV for user %d job %d: %v", userID, jobID, err)
+		applog.Printf("cv: looking up an existing tailored CV for user %d job %d: %v", userID, jobID, err)
 		return nil
 	}
 	refusal := standingRefusal(st)
@@ -257,7 +257,7 @@ func (h *cvHandlers) StartTailorSession(ctx context.Context, params apigen.Start
 	// session, and without it the vacancy would stay off the Kanban.
 	if h.jobs != nil {
 		if err := h.jobs.EnsureOnBoard(ctx, userID, rec.JobID); err != nil {
-			log.Printf("cv: placing vacancy on board after tailor session user=%d job=%d: %v", userID, rec.JobID, err)
+			applog.Printf("cv: placing vacancy on board after tailor session user=%d job=%d: %v", userID, rec.JobID, err)
 		}
 	}
 	return &apigen.StartTailorSessionCreated{Data: apigen.CvTailorSession{
@@ -396,7 +396,7 @@ func (h *cvHandlers) GetCVTailorContext(ctx context.Context, params apigen.GetCV
 func postingRequirements(job db.Job) []enrich.Requirement {
 	view, err := jobview.FromRow(job)
 	if err != nil {
-		log.Printf("handler: requirements for job %d: %v", job.ID, err)
+		applog.Printf("handler: requirements for job %d: %v", job.ID, err)
 		return nil
 	}
 	return view.Enrichment.Requirements

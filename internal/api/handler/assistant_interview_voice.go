@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"fmt"
-	"log"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/api/apigen"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // realtimeMinter is internal/api/realtime seen from here: an interface so tests can assert that a
@@ -103,7 +103,7 @@ func (h *assistantHandlers) PostAssistantVoiceTurn(ctx context.Context, in *apig
 	}
 	// Convenience, not correctness: a failed last-activity stamp must not cost the candidate their turn.
 	if err := h.store.Touch(ctx, sess.ID, sess.UserID); err != nil {
-		log.Printf("assistant: touch session %s: %v", sess.ID, err)
+		applog.Printf("assistant: touch session %s: %v", sess.ID, err)
 	}
 	return nil
 }

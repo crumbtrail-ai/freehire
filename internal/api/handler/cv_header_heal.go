@@ -2,12 +2,12 @@ package handler
 
 import (
 	"context"
-	"log"
 	"reflect"
 
 	"github.com/strelov1/freehire/internal/api/candidateprofile"
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/candidate/cvedit"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // resumeContactHeader returns contact fields preferring candidate-owned contacts, then
@@ -97,6 +97,6 @@ func (h *cvHandlers) healBaseHeaderIfNeeded(ctx context.Context, userID int64) {
 		return
 	}
 	if _, err := h.healRecordHeader(ctx, userID, base); err != nil {
-		log.Printf("cv: healing base header for user %d: %v", userID, err)
+		applog.Printf("cv: healing base header for user %d: %v", userID, err)
 	}
 }

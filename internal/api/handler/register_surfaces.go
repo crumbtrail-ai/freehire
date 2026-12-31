@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"log"
 	"strings"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -23,6 +22,7 @@ import (
 	"github.com/strelov1/freehire/internal/identity/userprofile"
 	"github.com/strelov1/freehire/internal/ingest/employer"
 	"github.com/strelov1/freehire/internal/ingest/moderation"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -44,7 +44,7 @@ func newConfiguredAuthHandlers(cfg Config, queries *db.Queries, issuer *auth.Iss
 		authH.photos = photos
 	}
 	if needsExplicitServedHosts(cfg.ServedHosts, cfg.CookieDomains) {
-		log.Printf("oauth: COOKIE_DOMAIN is set (%v) but SERVED_HOSTS is not — "+
+		applog.Printf("oauth: COOKIE_DOMAIN is set (%v) but SERVED_HOSTS is not — "+
 			"the redirect origin falls back to %s for every other host, which breaks "+
 			"sign-in on them (state mismatch). List every served host in SERVED_HOSTS.",
 			cfg.CookieDomains, cfg.FrontendOrigin)

@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"net/url"
 	"os"
 	"strings"
@@ -14,6 +13,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/engage/ga4mp"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/pgconv"
 	"github.com/strelov1/freehire/internal/platform/regexp"
@@ -124,7 +124,7 @@ func (h *authHandlers) attributeOAuthAppSignup(ctx context.Context, userID int64
 	}
 	inserted, err := h.queries.InsertSignupAttribution(ctx, in.params(userID))
 	if err != nil {
-		log.Printf("attribution: storing oauth app sign-up for user %d: %v", userID, err)
+		applog.Printf("attribution: storing oauth app sign-up for user %d: %v", userID, err)
 		return
 	}
 	if inserted == 1 && h.ga4 != nil {
@@ -153,10 +153,10 @@ func (h *authHandlers) sendSignUp(userID int64, clientID, sessionID, method stri
 	case err == nil:
 		return true
 	case errors.Is(err, ga4mp.ErrUncertain):
-		log.Printf("attribution: GA4 sign_up for user %d may not have been delivered: %v", userID, err)
+		applog.Printf("attribution: GA4 sign_up for user %d may not have been delivered: %v", userID, err)
 		return true
 	default:
-		log.Printf("attribution: GA4 sign_up for user %d: %v", userID, err)
+		applog.Printf("attribution: GA4 sign_up for user %d: %v", userID, err)
 		return false
 	}
 }
@@ -180,7 +180,7 @@ func (h *authHandlers) ReportSignupAttribution(ctx context.Context, req *apigen.
 
 	inserted, err := h.queries.InsertSignupAttribution(ctx, in.params(userID))
 	if err != nil {
-		log.Printf("attribution: storing for user %d: %v", userID, err)
+		applog.Printf("attribution: storing for user %d: %v", userID, err)
 		return &apigen.ReportSignupAttributionOK{Data: apigen.AccountAttributionResult{}}, nil
 	}
 	// Only the first report for an account sends the event, so a retry or replay cannot count

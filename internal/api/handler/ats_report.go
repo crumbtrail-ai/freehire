@@ -3,11 +3,11 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"github.com/go-faster/jx"
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -108,7 +108,7 @@ func (h *resumeHandlers) PostAtsReport(ctx context.Context) (*apigen.PostAtsRepo
 	review, err := analyzer.Analyze(ctx, candidate)
 	if err != nil {
 		// Best-effort: log (never the CV text) and serve the deterministic report.
-		log.Printf("atscheck: review failed for user %d: %v", userID, err)
+		applog.Printf("atscheck: review failed for user %d: %v", userID, err)
 		return atsReportOK[apigen.PostAtsReportOK](atsResponse{HasCV: true, Report: report})
 	}
 	if review != nil {
@@ -119,7 +119,7 @@ func (h *resumeHandlers) PostAtsReport(ctx context.Context) (*apigen.PostAtsRepo
 				ResumeUploadedAt:  pgconv.Instant(uploadedAt),
 			})
 			if err != nil {
-				log.Printf("atscheck: cache review for user %d: %v", userID, err)
+				applog.Printf("atscheck: cache review for user %d: %v", userID, err)
 			} else if rows == 0 {
 				return atsReportOK[apigen.PostAtsReportOK](atsResponse{HasCV: true, Report: report})
 			}

@@ -2,13 +2,13 @@ package handler
 
 import (
 	"context"
-	"log"
 	"time"
 
 	"github.com/strelov1/freehire/internal/candidate/experience"
 	"github.com/strelov1/freehire/internal/candidate/resumeextract"
 	"github.com/strelov1/freehire/internal/candidate/talentnetwork"
 	classifydict "github.com/strelov1/freehire/internal/dict/classify"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // experienceBank is what the résumé surfaces need from the experience bank: the upload
@@ -32,10 +32,10 @@ func (h *resumeHandlers) importExperience(ctx context.Context, userID int64, st 
 	}
 	result, err := h.bank.Import(ctx, userID, entries, sourceRef)
 	if err != nil {
-		log.Printf("experience import: user %d: %v", userID, err)
+		applog.Printf("experience import: user %d: %v", userID, err)
 		return
 	}
-	log.Printf("experience import: user %d: %d employments created, %d filled, %d atoms created, %d already banked",
+	applog.Printf("experience import: user %d: %d employments created, %d filled, %d atoms created, %d already banked",
 		userID, result.EmploymentsCreated, result.EmploymentsFilled, result.AtomsCreated, result.AtomsSkipped)
 }
 
@@ -63,7 +63,7 @@ func (h *resumeHandlers) fillProfileFromTitles(ctx context.Context, userID int64
 	defer cancel()
 	current, err := h.resume.UploadedAt(ctx, userID)
 	if err != nil {
-		log.Printf("resume: profile fill from job titles: user %d: %v", userID, err)
+		applog.Printf("resume: profile fill from job titles: user %d: %v", userID, err)
 		return
 	}
 	if current == nil || !current.Equal(uploadedAt) {
@@ -77,9 +77,9 @@ func (h *resumeHandlers) fillProfileFromTitles(ctx context.Context, userID int64
 		}
 		filled, err := h.userProfile.FillFromTitle(ctx, userID, categories, classifydict.Parse(titles[0]).Seniority)
 		if err != nil {
-			log.Printf("resume: profile fill from job titles: user %d: %v", userID, err)
+			applog.Printf("resume: profile fill from job titles: user %d: %v", userID, err)
 		} else if filled {
-			log.Printf("resume: profile fill from job titles: user %d: %v", userID, categories)
+			applog.Printf("resume: profile fill from job titles: user %d: %v", userID, categories)
 		}
 		return
 	}

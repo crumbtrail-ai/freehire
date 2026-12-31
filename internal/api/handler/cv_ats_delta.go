@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -104,7 +104,7 @@ func (h *cvHandlers) atsDeltaUnavailable(err error) (*apigen.GetCVATSDeltaOK, er
 	if errors.Is(err, errNoRenderer) {
 		reason = "CV rendering is not available"
 	} else {
-		log.Printf("cv ats-delta: %v", err)
+		applog.Printf("cv ats-delta: %v", err)
 	}
 	return &apigen.GetCVATSDeltaOK{Data: apigen.CvAtsDelta{Available: false, Reason: apigen.NewOptString(reason)}}, nil
 }

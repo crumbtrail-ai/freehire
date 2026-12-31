@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -11,6 +10,7 @@ import (
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/accounts"
 	"github.com/strelov1/freehire/internal/identity/billing"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // userResponse is the public shape of a user. It deliberately omits
@@ -83,7 +83,7 @@ func (h *authHandlers) resolveAgentConnected(ctx context.Context, userID int64) 
 	}
 	connected, err := h.queries.UserHasAgentCredential(ctx, userID)
 	if err != nil {
-		log.Printf("auth: resolving agent connection for user %d: %v", userID, err)
+		applog.Printf("auth: resolving agent connection for user %d: %v", userID, err)
 		return false
 	}
 	return connected
@@ -98,7 +98,7 @@ func (h *authHandlers) resolveTiers(ctx context.Context, userID int64) (plan.Tie
 	}
 	row, err := h.queries.GetUserAPIEntitlement(ctx, userID)
 	if err != nil {
-		log.Printf("auth: resolving tier for user %d: %v", userID, err)
+		applog.Printf("auth: resolving tier for user %d: %v", userID, err)
 		return plan.TierFree, billing.APITierNone
 	}
 	now := time.Now().UTC()

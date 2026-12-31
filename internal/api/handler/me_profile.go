@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 
 	"github.com/go-faster/jx"
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -151,15 +151,15 @@ func (h *profileHandlers) structuredCV(ctx context.Context, userID int64) *profi
 	// A missing bank reads as an EMPTY bank, not "no CV": the latter would discard the
 	// headline and education the structure still knows.
 	professional := structured.Professional()
-	professional.Experience = nil
 	if h.bank != nil {
 		composed, err := h.bank.Professional(ctx, userID, structured)
 		if err != nil {
-			log.Printf("profile cv block: user %d: %v", userID, err)
+			applog.Printf("profile cv block: user %d: %v", userID, err)
 		} else {
 			professional = composed
 		}
 	}
+	professional.Experience = nil
 	var totalYears *int
 	if totalYearsSet || professional.TotalYears > 0 {
 		totalYears = &professional.TotalYears
@@ -360,7 +360,7 @@ func (h *profileHandlers) derivedLocation(ctx context.Context, userID int64) *de
 	}
 	geo, ok, err := h.resume.Geography(ctx, userID)
 	if err != nil {
-		log.Printf("profile derived location: user %d: %v", userID, err)
+		applog.Printf("profile derived location: user %d: %v", userID, err)
 		return nil
 	}
 	if !ok || (len(geo.Countries) == 0 && len(geo.Regions) == 0 && len(geo.Cities) == 0) {

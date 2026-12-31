@@ -3,12 +3,12 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/application/mailrecall"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
@@ -71,7 +71,7 @@ func (h *inboxHandlers) RecallApplicationMail(ctx context.Context, params apigen
 		// Somebody else's outage (gateway or Google). Logged, because classify() treats every
 		// *fiber.Error as routine and the exception log would never see a 502.
 		// One branch for both sentinels: the caller's message is the same.
-		log.Printf("mail-recall: user %d: %v", userID, err)
+		applog.Printf("mail-recall: user %d: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusBadGateway, "could not search your mail right now")
 	case err != nil:
 		// Anything else is ours (dead pool, lock timeout, cancelled request). Returned bare so
@@ -130,7 +130,7 @@ func (h *inboxHandlers) LinkRecalledMail(ctx context.Context, req apigen.OptMail
 		return nil, fiber.NewError(fiber.StatusServiceUnavailable, "no mailbox to import from")
 	}
 	if err := importer.Import(ctx, userID, providerID); err != nil {
-		log.Printf("mail-recall link: user %d: %v", userID, err)
+		applog.Printf("mail-recall link: user %d: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusBadGateway, "could not read that message right now")
 	}
 

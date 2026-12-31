@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 
@@ -11,6 +10,7 @@ import (
 	"github.com/strelov1/freehire/internal/candidate/resumeextract"
 	"github.com/strelov1/freehire/internal/dict/normalize"
 	"github.com/strelov1/freehire/internal/identity/accounts"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // mentorSuggestionResume is the one résumé read a suggestion needs: StructureForSeed, the same
@@ -148,7 +148,7 @@ func (h *mentorSuggestionsHandlers) currentEmployerSlug(ctx context.Context, use
 		}
 		exists, err := h.companies.CompanyExists(ctx, slug)
 		if err != nil {
-			log.Printf("mentor suggestions: user %d: company lookup for %q: %v", userID, slug, err)
+			applog.Printf("mentor suggestions: user %d: company lookup for %q: %v", userID, slug, err)
 			continue
 		}
 		if exists {

@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -13,6 +12,7 @@ import (
 	"github.com/strelov1/freehire/internal/ai/plan"
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/billing"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
@@ -210,7 +210,7 @@ func (h *assistantHandlers) meterSupport(c *fiber.Ctx, sess assistant.Session) (
 	}
 	turns, err := h.queries.CountAssistantUserTurns(c.Context(), sess.ID)
 	if err != nil {
-		log.Printf("support: counting turns for session %s: %v", sess.ID, err)
+		applog.Printf("support: counting turns for session %s: %v", sess.ID, err)
 		return turnCharge{}, true, fiber.NewError(fiber.StatusServiceUnavailable, "support is not available")
 	}
 	if int(turns) >= h.plans.SupportTurnsPerSession() {
@@ -219,7 +219,7 @@ func (h *assistantHandlers) meterSupport(c *fiber.Ctx, sess assistant.Session) (
 	}
 	exhausted, err := h.plans.SupportGloballyExhausted(c.Context())
 	if err != nil {
-		log.Printf("support: reading the day's budget: %v", err)
+		applog.Printf("support: reading the day's budget: %v", err)
 		return turnCharge{}, true, fiber.NewError(fiber.StatusServiceUnavailable, "support is not available")
 	}
 	if exhausted {
@@ -241,7 +241,7 @@ func (h *assistantHandlers) meterSupport(c *fiber.Ctx, sess assistant.Session) (
 		return turnCharge{}, true, refuseSupport(c, fiber.StatusPaymentRequired,
 			"You've used today's support messages. Please email "+supportEmail+" and a person will reply.")
 	default:
-		log.Printf("support: charging a message for user %d: %v", sess.UserID, err)
+		applog.Printf("support: charging a message for user %d: %v", sess.UserID, err)
 		return turnCharge{}, true, fiber.NewError(fiber.StatusServiceUnavailable, "support is not available")
 	}
 }

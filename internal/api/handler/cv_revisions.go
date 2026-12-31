@@ -2,10 +2,10 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -96,7 +96,7 @@ func (h *cvHandlers) UndoCVRevisionBatch(ctx context.Context, params apigen.Undo
 	// and those edits have just been reversed. Best-effort — the document is already back,
 	// and failing the request now would tell the candidate nothing was undone.
 	if err := h.cvStore.SetAutopilotReport(ctx, id, userID, nil); err != nil {
-		log.Printf("cv: clearing the run report after a batch revert: %v", err)
+		applog.Printf("cv: clearing the run report after a batch revert: %v", err)
 	}
 	return &apigen.UndoCVRevisionBatchOK{Data: cvMetaOf(meta)}, nil
 }

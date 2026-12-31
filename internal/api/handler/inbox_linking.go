@@ -2,9 +2,9 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/strelov1/freehire/internal/application/userjob"
+	"github.com/strelov1/freehire/internal/platform/applog"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -91,7 +91,7 @@ func (h *inboxHandlers) GetTrackedApplication(ctx context.Context, params apigen
 	// Degrades to absent on failure, like events and lastStageSet above.
 	autoApply, err := autoApplyReviewInfoForJob(ctx, h.queries, userID, job.ID)
 	if err != nil {
-		log.Printf("auto-apply: reading review info for user %d job %d: %v", userID, job.ID, err)
+		applog.Printf("auto-apply: reading review info for user %d job %d: %v", userID, job.ID, err)
 		autoApply = nil
 	}
 
@@ -124,7 +124,7 @@ func (h *inboxHandlers) GetTrackedApplication(ctx context.Context, params apigen
 func (h *inboxHandlers) addApplicationExtras(ctx context.Context, detail *apigen.InboxApplicationDetail, userID, appID int64) {
 	detail.ApplicationID = apigen.NewOptInt64(appID)
 	if found, err := h.timeline.InterviewsForApplication(ctx, userID, appID); err != nil {
-		log.Printf("tracking: reading interviews for user %d application %d: %v", userID, appID, err)
+		applog.Printf("tracking: reading interviews for user %d application %d: %v", userID, appID, err)
 	} else {
 		detail.Interviews = scheduledInterviewsWire(found)
 	}
@@ -133,7 +133,7 @@ func (h *inboxHandlers) addApplicationExtras(ctx context.Context, detail *apigen
 	}
 	token, ok, err := h.bookingLinks.links.TokenFor(ctx, userID, appID)
 	if err != nil {
-		log.Printf("tracking: reading booking link for user %d application %d: %v", userID, appID, err)
+		applog.Printf("tracking: reading booking link for user %d application %d: %v", userID, appID, err)
 	} else if ok {
 		detail.BookingURL = optString(h.bookingLinks.bookingURL(token))
 	}

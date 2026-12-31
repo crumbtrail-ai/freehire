@@ -4,13 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"strings"
 
 	"github.com/google/uuid"
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/candidate/cvedit"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 )
 
@@ -168,7 +168,7 @@ func (h *assistantHandlers) cvEditTool(cvID uuid.UUID, batchID uuid.UUID) assist
 			// happened, inviting a retry that reapplies ops Commit cannot dedup.
 			if requirement != "" {
 				if err := h.cv.cvStore.MergeAutopilotEntry(ctx, cvID, userID, entry); err != nil {
-					log.Printf("assistant: recording autopilot entry for requirement %q: %v", requirement, err)
+					applog.Printf("assistant: recording autopilot entry for requirement %q: %v", requirement, err)
 				}
 			}
 			// A receipt, not the document: tool results are replayed into the context on every later turn.

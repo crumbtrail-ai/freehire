@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 	"time"
 
@@ -12,6 +11,7 @@ import (
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/candidate/matchanalysis"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -66,7 +66,7 @@ func (h *assistantHandlers) PostAssistantAutopilot(c *fiber.Ctx) error {
 	var analysis *autopilotAnalysis
 	var jobDescription string
 	if job, err := h.queries.GetJob(c.Context(), *sess.JobID); err != nil {
-		log.Printf("assistant: loading job %d for the autopilot pre-run: %v", *sess.JobID, err)
+		applog.Printf("assistant: loading job %d for the autopilot pre-run: %v", *sess.JobID, err)
 	} else {
 		if analysis, err = h.prepareAutopilotAnalysis(c, sess, job); err != nil {
 			return err
@@ -91,7 +91,7 @@ func (h *assistantHandlers) runAutopilotToCompletion(ctx context.Context, analys
 	// edits against nothing. Refusing costs the candidate a run; proceeding edits their document against
 	// a vacancy nobody read. So stop, and say why on the stream the client is already reading.
 	if err := analysis.ensure(ctx); err != nil {
-		log.Printf("assistant: autopilot has no requirement list, session %s: %v", sess.ID, err)
+		applog.Printf("assistant: autopilot has no requirement list, session %s: %v", sess.ID, err)
 		return h.refuseAutopilotWithoutAPlan(emit)
 	}
 	h.cv.logSurfaceAlign(ctx, sess.UserID, *sess.CVID, jobDescription)
@@ -151,7 +151,7 @@ func (h *assistantHandlers) layDownRunPlan(ctx context.Context, sess assistant.S
 		return
 	}
 	if err := h.cv.cvStore.SetAutopilotReport(ctx, *sess.CVID, sess.UserID, plan); err != nil {
-		log.Printf("assistant: could not lay down the run plan cv=%s: %v", sess.CVID, err)
+		applog.Printf("assistant: could not lay down the run plan cv=%s: %v", sess.CVID, err)
 	}
 }
 

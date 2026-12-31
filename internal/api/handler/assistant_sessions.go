@@ -4,13 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"slices"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -105,7 +105,7 @@ func (h *assistantHandlers) CreateAssistantSession(ctx context.Context, req apig
 	// these presets is the server's own identical brief, so every session in the rail would read the same.
 	if label := applicationSessionLabel(preset, vacancy); label != "" {
 		if err := h.store.LabelSession(ctx, sess.ID, sess.UserID, label); err != nil {
-			log.Printf("assistant: could not name %s session %s: %v", preset, sess.ID, err)
+			applog.Printf("assistant: could not name %s session %s: %v", preset, sess.ID, err)
 		} else {
 			sess.Label = label
 		}

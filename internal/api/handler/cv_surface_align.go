@@ -2,13 +2,13 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/google/uuid"
 
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/candidate/cvedit"
 	"github.com/strelov1/freehire/internal/dict/skilltag"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // commitSurfaceAlign rewrites the tailored CV so skill wording matches the vacancy's
@@ -40,6 +40,6 @@ func (h *cvHandlers) commitSurfaceAlign(ctx context.Context, userID int64, cvID 
 // surrounding flow (autopilot start).
 func (h *cvHandlers) logSurfaceAlign(ctx context.Context, userID int64, cvID uuid.UUID, jobDescription string) {
 	if err := h.commitSurfaceAlign(ctx, userID, cvID, jobDescription); err != nil {
-		log.Printf("cv: surface-align cv=%s: %v", cvID, err)
+		applog.Printf("cv: surface-align cv=%s: %v", cvID, err)
 	}
 }

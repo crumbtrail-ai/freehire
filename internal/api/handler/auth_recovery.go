@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 	"time"
 
@@ -11,6 +10,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/accounts"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // maskEmail redacts an email address for logging to avoid PII leakage (e.g., user@example.com -> u***@e***.com).
@@ -119,7 +119,7 @@ func (h *authHandlers) sendPasswordResetCode(email string) {
 	defer cancel()
 
 	if err := h.accounts.RequestPasswordReset(ctx, email); err != nil {
-		log.Printf("auth: password reset for %q: %v", maskEmail(email), err)
+		applog.Printf("auth: password reset for %q: %v", maskEmail(email), err)
 	}
 }
 

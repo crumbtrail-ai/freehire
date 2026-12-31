@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"slices"
 	"time"
 
@@ -22,6 +21,7 @@ import (
 	"github.com/strelov1/freehire/internal/identity/accounts"
 	"github.com/strelov1/freehire/internal/identity/auth"
 	"github.com/strelov1/freehire/internal/identity/auth/oauth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/tokencrypt"
 )
@@ -220,7 +220,7 @@ func checkCalendarGrant(scopes []string) error {
 // enough: treating a missing code as "nothing to do" would report a refused grant as connected.
 func (h *inboxHandlers) runOAuthCallback(c *fiber.Ctx, flow oauthCallbackFlow) error {
 	redirect := func(qs string, err error) error {
-		log.Printf("%s: %s: %v", flow.name, qs, err)
+		applog.Printf("%s: %s: %v", flow.name, qs, err)
 		return c.Redirect(h.frontendOrigin+integrationsPath+"?"+qs, fiber.StatusFound)
 	}
 	userID, ok := auth.UserID(c)
@@ -395,7 +395,7 @@ func (h *inboxHandlers) GmailDisconnect(ctx context.Context) (*apigen.GmailDisco
 	}
 	// Best-effort revoke with Google before purging our copy.
 	if err := h.revokeGmailGrant(ctx, userID); err != nil {
-		log.Printf("gmail disconnect: revoke for user %d: %v", userID, err)
+		applog.Printf("gmail disconnect: revoke for user %d: %v", userID, err)
 	}
 	// Purge only this user's Gmail-sourced mail; a hosted mailbox's mail stays.
 	if err := h.queries.DeleteEmailsBySource(ctx, db.DeleteEmailsBySourceParams{UserID: userID, Source: "gmail"}); err != nil {

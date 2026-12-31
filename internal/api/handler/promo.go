@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/promo"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // promoReadTimeout bounds one database read on these routes (small indexed queries).
@@ -57,13 +57,13 @@ func (h *promoHandlers) GetInvite(ctx context.Context) (*apigen.GetInviteOK, err
 
 	link, err := h.promo.Link(ctx, userID)
 	if err != nil {
-		log.Printf("promo: minting an invite link for user %d: %v", userID, err)
+		applog.Printf("promo: minting an invite link for user %d: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusInternalServerError, "could not read your invite link")
 	}
 
 	stats, err := h.promo.Stats(ctx, userID)
 	if err != nil {
-		log.Printf("promo: reading invite stats for user %d: %v", userID, err)
+		applog.Printf("promo: reading invite stats for user %d: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusInternalServerError, "could not read your invite link")
 	}
 
@@ -126,7 +126,7 @@ func promoError(err error, fallback string, userID int64) error {
 	case errors.Is(err, promo.ErrNotUsable):
 		return fiber.NewError(fiber.StatusNotFound, "that code is not available")
 	default:
-		log.Printf("promo: %s for user %d: %v", fallback, userID, err)
+		applog.Printf("promo: %s for user %d: %v", fallback, userID, err)
 		return fiber.NewError(fiber.StatusInternalServerError, fallback)
 	}
 }

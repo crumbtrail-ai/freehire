@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 	"strconv"
 	"time"
 
@@ -13,6 +12,7 @@ import (
 	"github.com/strelov1/freehire/internal/candidate/experience"
 	"github.com/strelov1/freehire/internal/candidate/fitanalysis"
 	"github.com/strelov1/freehire/internal/candidate/resume"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
 
@@ -101,7 +101,7 @@ func releaseLetterCharge(plans *plan.Store, userID int64, ref string) {
 	ctx, cancel := context.WithTimeout(context.Background(), letterReleaseTimeout)
 	defer cancel()
 	if err := plans.Release(ctx, userID, plan.FeatureCoverLetter, ref); err != nil {
-		log.Printf("plan: releasing a cover letter for user %d: %v", userID, err)
+		applog.Printf("plan: releasing a cover letter for user %d: %v", userID, err)
 	}
 }
 
@@ -151,7 +151,7 @@ func chargeLetter(ctx context.Context, plans *plan.Store, userID, jobID int64, a
 	case isRefusal(err):
 		return "", true, d
 	default:
-		log.Printf("plan: charging a cover letter for user %d: %v", userID, err)
+		applog.Printf("plan: charging a cover letter for user %d: %v", userID, err)
 		return "", false, d
 	}
 }
@@ -182,7 +182,7 @@ func citedAtomsOf(ctx context.Context, bank letterBankPort, userID int64, ids []
 				claims[a.ID] = a.Claim
 			}
 		} else {
-			log.Printf("coverletter: resolving citations for user %d: %v", userID, err)
+			applog.Printf("coverletter: resolving citations for user %d: %v", userID, err)
 		}
 	}
 	for _, id := range ids {

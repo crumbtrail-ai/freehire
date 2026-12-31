@@ -2,11 +2,11 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"golang.org/x/net/html"
 
 	"github.com/strelov1/freehire/internal/ingest/sources"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // intakeSources keeps arbitrary ATS links on the SSRF-guarded client. LinkedIn's
@@ -16,7 +16,7 @@ func intakeSources(registry map[string]sources.Source) map[string]sources.Source
 	if err := sources.ApplyScraplingEgress(linkedin); err != nil {
 		// Keep other intake sources available, but never silently bypass a broken
 		// LinkedIn fetch configuration. Its links remain eligible for triage.
-		log.Printf("intake: LinkedIn fetch configuration unavailable: %v", err)
+		applog.Printf("intake: LinkedIn fetch configuration unavailable: %v", err)
 		registry["linkedin"] = sources.NewLinkedIn(unavailableLinkedInFetch{err: err})
 		return registry
 	}

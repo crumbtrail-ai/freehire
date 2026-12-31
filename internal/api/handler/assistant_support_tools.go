@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"net/mail"
 	"slices"
 	"strings"
@@ -12,6 +11,7 @@ import (
 	"unicode"
 
 	"github.com/google/uuid"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -128,7 +128,7 @@ func (h *assistantHandlers) ownPrices(ctx context.Context, userID int64) []accou
 	held, err := h.support.billing.HeldPrices(ctx, userID)
 	if err != nil {
 		if !billingAbsent(err) {
-			log.Printf("support: could not read what user %d pays: %v", userID, err)
+			applog.Printf("support: could not read what user %d pays: %v", userID, err)
 		}
 		return nil
 	}
@@ -287,7 +287,7 @@ func (h *assistantHandlers) escalate(ctx context.Context, userID int64, sessionI
 		rctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), turnReleaseTimeout)
 		defer cancel()
 		if err := h.queries.ReleaseSupportEscalation(rctx, db.ReleaseSupportEscalationParams{ID: sessionID, UserID: userID}); err != nil {
-			log.Printf("support: releasing escalation claim for session %s: %v", sessionID, err)
+			applog.Printf("support: releasing escalation claim for session %s: %v", sessionID, err)
 		}
 	}
 
@@ -327,7 +327,7 @@ func (h *assistantHandlers) escalate(ctx context.Context, userID int64, sessionI
 	}
 	if err := h.support.mail.sender.Send(ctx, msg); err != nil {
 		release()
-		log.Printf("support: handover mail for user %d: %v", userID, err)
+		applog.Printf("support: handover mail for user %d: %v", userID, err)
 		return escalateResult{Status: "unavailable", Note: "The handover could not be sent. Give the user the support address from the FAQ."}, nil
 	}
 	if replyTo == "" {

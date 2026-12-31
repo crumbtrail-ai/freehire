@@ -5,13 +5,13 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/strelov1/freehire/internal/application/autoapplyorchestrate"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 )
 
@@ -99,7 +99,7 @@ func (h *assistantHandlers) publishSubmit(ctx context.Context, queueID int64) {
 		ctx, cancel := detachedPublishContext(ctx)
 		defer cancel()
 		if err := h.events.PublishSubmit(ctx, queueID); err != nil {
-			log.Printf("auto-apply: publishing submit event for queue entry %d: %v", queueID, err)
+			applog.Printf("auto-apply: publishing submit event for queue entry %d: %v", queueID, err)
 		}
 	}()
 }
@@ -115,7 +115,7 @@ func (h *assistantHandlers) publishReviewDecided(ctx context.Context, queueID in
 		ctx, cancel := detachedPublishContext(ctx)
 		defer cancel()
 		if err := h.events.PublishReviewDecided(ctx, queueID, decision); err != nil {
-			log.Printf("auto-apply: publishing review-decided event for queue entry %d: %v", queueID, err)
+			applog.Printf("auto-apply: publishing review-decided event for queue entry %d: %v", queueID, err)
 		}
 	}()
 }

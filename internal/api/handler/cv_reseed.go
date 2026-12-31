@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
@@ -12,6 +11,7 @@ import (
 	"github.com/strelov1/freehire/internal/candidate/cvedit"
 	"github.com/strelov1/freehire/internal/candidate/resumeextract"
 	"github.com/strelov1/freehire/internal/dict/skilltag"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // ReseedCV rebuilds one owned CV's content from the current seed (see cv_seed.go), keeping
@@ -70,7 +70,7 @@ func (h *cvHandlers) ReseedCV(ctx context.Context, params apigen.ReseedCVParams)
 		if job, jerr := h.queries.GetJob(ctx, rec.JobID); jerr == nil {
 			next.Document, _ = cv.Align(next.Document, skilltag.PreferredFromText(job.Description))
 		} else {
-			log.Printf("cv: loading job %d for reset surface-align: %v", rec.JobID, jerr)
+			applog.Printf("cv: loading job %d for reset surface-align: %v", rec.JobID, jerr)
 		}
 	}
 
@@ -148,7 +148,7 @@ func (h *cvHandlers) reseedBaseFromSeed(ctx context.Context, userID int64, seede
 		}
 		// Best-effort history milestone — same pattern as TailorCV opening a tailored copy.
 		if _, err := h.editor.Seed(ctx, meta.ID, userID, "Created from your résumé"); err != nil {
-			log.Printf("cv: seeding the revision history for base %s: %v", meta.ID, err)
+			applog.Printf("cv: seeding the revision history for base %s: %v", meta.ID, err)
 		}
 		return nil
 	}

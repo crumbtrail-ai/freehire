@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"log"
 	"net/http"
 	"net/url"
 	"slices"
@@ -16,6 +15,7 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/adaptor"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ogen-go/ogen/ogenerrors"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -217,7 +217,7 @@ func recordContractReject(operation, kind string, err error) {
 	if len(reason) > 300 {
 		reason = reason[:300] // shortcut: byte cut may split a rune, fine for a log line
 	}
-	log.Printf("contract reject: operation=%s kind=%s reason=%q", operation, kind, reason)
+	applog.Printf("contract reject: operation=%s kind=%s reason=%q", operation, kind, reason)
 }
 
 func recordContractFault(ctx context.Context, err error) {

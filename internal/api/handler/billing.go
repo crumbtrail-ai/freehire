@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"os"
 	"time"
 
@@ -14,6 +13,7 @@ import (
 	"github.com/strelov1/freehire/internal/engage/ga4mp"
 	"github.com/strelov1/freehire/internal/identity/billing"
 	"github.com/strelov1/freehire/internal/identity/promo"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/regexp"
 )
 
@@ -84,7 +84,7 @@ func (h *billingHandlers) GetBillingAttempts(ctx context.Context) (*apigen.Billi
 	defer cancel()
 	attempts, err := h.billing.PaymentAttempts(ctx, userID)
 	if err != nil {
-		log.Printf("billing: could not read payment attempts of user %d: %v", userID, err)
+		applog.Printf("billing: could not read payment attempts of user %d: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusServiceUnavailable, "payment history is temporarily unavailable")
 	}
 	data := make([]apigen.BillingPaymentAttempt, len(attempts))
@@ -115,7 +115,7 @@ func webhookFor(p webhookProvider) fiber.Handler {
 		// (BodyLimit bounds only the wire body).
 		event, err := p.Accept(c.Request().Body(), c.Get(p.SignatureHeader()), time.Now())
 		if err != nil {
-			log.Printf("billing: refusing a webhook delivery: %v", err)
+			applog.Printf("billing: refusing a webhook delivery: %v", err)
 			// Unverified: 401, nothing proves it came from the provider. Unparseable: 400, a retry yields the same bytes,
 			// and a retryable status for a permanent failure is how a provider decides to disable the endpoint.
 			if !errors.Is(err, billing.ErrBadSignature) {
@@ -126,7 +126,7 @@ func webhookFor(p webhookProvider) fiber.Handler {
 
 		rowID, recorded, err := p.Record(c.Context(), event)
 		if err != nil {
-			log.Printf("billing: could not record event %s: %v", event.ID, err)
+			applog.Printf("billing: could not record event %s: %v", event.ID, err)
 			return fiber.NewError(fiber.StatusInternalServerError, "could not record the event")
 		}
 		if !recorded {
@@ -153,14 +153,14 @@ func applyNow(c *fiber.Ctx, p webhookProvider, rowID int64, event billing.Event)
 	// An event nobody can attribute (unmetered, or created outside this integration): stamp it processed
 	// so it never sits in the reconciler's queue.
 	if errors.Is(err, billing.ErrUnknownSubscriber) || errors.Is(err, billing.ErrNoSubscription) {
-		log.Printf("billing: event %s (%s) names no account we meter — recorded, not applied", event.ID, event.Type)
+		applog.Printf("billing: event %s (%s) names no account we meter — recorded, not applied", event.ID, event.Type)
 		if markErr := p.MarkProcessed(ctx, rowID); markErr != nil {
-			log.Printf("billing: could not stamp unattributable event %s: %v", event.ID, markErr)
+			applog.Printf("billing: could not stamp unattributable event %s: %v", event.ID, markErr)
 		}
 		return
 	}
 
-	log.Printf("billing: event %s recorded but not applied, leaving it for the reconciler: %v", event.ID, err)
+	applog.Printf("billing: event %s recorded but not applied, leaving it for the reconciler: %v", event.ID, err)
 }
 
 // CreateBillingCheckout returns where this caller buys Pro, or changes the plan they already pay for.
@@ -256,7 +256,7 @@ func (h *billingHandlers) discountFor(ctx context.Context, userID int64) billing
 
 	resolved, err := h.promo.Discount(ctx, userID)
 	if err != nil {
-		log.Printf("promo: resolving the discount of user %d: %v", userID, err)
+		applog.Printf("promo: resolving the discount of user %d: %v", userID, err)
 		return billing.Discount{}
 	}
 	if resolved.Percent <= 0 {

@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 
 	"github.com/jackc/pgx/v5"
@@ -11,6 +10,7 @@ import (
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/application/inbox"
 	"github.com/strelov1/freehire/internal/candidate/matchanalysis"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
@@ -140,7 +140,7 @@ func (h *assistantHandlers) rehearsalContext(ctx context.Context, userID, jobID 
 		}
 	} else if !errors.Is(err, pgx.ErrNoRows) {
 		// A mailbox that cannot be read costs the rehearsal its opening line about the format, not the rehearsal.
-		log.Printf("assistant: invitation lookup for job=%d: %v", jobID, err)
+		applog.Printf("assistant: invitation lookup for job=%d: %v", jobID, err)
 	}
 
 	return out, nil

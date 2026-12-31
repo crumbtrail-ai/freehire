@@ -3,10 +3,10 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/plan"
@@ -102,7 +102,7 @@ func (h *matchHandlers) register(api fiber.Router, mw middleware, contract fiber
 func (h *matchHandlers) callerLanguage(ctx context.Context, userID int64) string {
 	lang, err := h.queries.GetUserLanguage(ctx, userID)
 	if err != nil {
-		log.Printf("matchanalysis: language for user %d: %v", userID, err)
+		applog.Printf("matchanalysis: language for user %d: %v", userID, err)
 		return "en"
 	}
 	return lang
@@ -328,7 +328,7 @@ func (h *matchHandlers) runMatchAnalysis(ctx context.Context, slug string) (*api
 	}
 	if err != nil {
 		// Best-effort: log (never the CV/job text) and serve no analysis.
-		log.Printf("matchanalysis: analyze failed for user %d job %d: %v", userID, job.ID, err)
+		applog.Printf("matchanalysis: analyze failed for user %d job %d: %v", userID, job.ID, err)
 		out, err := fitAnalysisResponse(true, false, nil, nil, nil)
 		return out, nil, err
 	}
@@ -498,7 +498,7 @@ func candidateProfileFrom(ctx context.Context, resumeStore *resume.Store, bank c
 	}
 	profile, err := bank.Professional(ctx, userID, st)
 	if err != nil {
-		log.Printf("candidate profile: user %d: %v", userID, err)
+		applog.Printf("candidate profile: user %d: %v", userID, err)
 		return resumeextract.Professional{}
 	}
 	// Returned as-is, empty work history included: the chain refuses a candidate with no

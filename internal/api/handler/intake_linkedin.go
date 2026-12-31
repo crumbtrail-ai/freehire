@@ -2,17 +2,17 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/strelov1/freehire/internal/ingest/atsboard"
 	"github.com/strelov1/freehire/internal/ingest/contribution"
 	"github.com/strelov1/freehire/internal/ingest/linkimport"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 func (s *intakeService) resolveLinkedIn(ctx context.Context, userID int64, raw, surface string) (intakeOutcome, error) {
 	prepared, readErr := s.imports.PrepareLinkedIn(ctx, raw)
 	if readErr != nil {
-		log.Printf("intake: LinkedIn discovery %s: %v", raw, readErr)
+		applog.Printf("intake: LinkedIn discovery %s: %v", raw, readErr)
 	}
 	candidate := contribution.Intake{Source: prepared.Board.Source, Board: prepared.Board.Board,
 		Canonical: prepared.BoardURL, Region: atsboard.Region(prepared.BoardURL)}
@@ -48,7 +48,7 @@ func (s *intakeService) resolveLinkedIn(ctx context.Context, userID int64, raw, 
 		var err error
 		res, imported, err = s.imports.WriteLinkedIn(ctx, prepared)
 		if err != nil {
-			log.Printf("intake: LinkedIn import %s: %v", raw, err)
+			applog.Printf("intake: LinkedIn import %s: %v", raw, err)
 		}
 	}
 	return s.intakeResult(ctx, intake, res, imported, companySlug, novel), nil
