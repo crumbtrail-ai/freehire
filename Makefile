@@ -48,7 +48,6 @@ api-contract: ## Compile typespec/ to openapi/api.openapi.json, then generate in
 	@# hook reads it in parallel with this one and must never see a half-processed file.
 	@out=$$(mktemp -d openapi/.compile.XXXXXX) && \
 		pnpm exec tsp compile typespec --option "@typespec/openapi3.emitter-output-dir=$(CURDIR)/$$out" && \
-		node scripts/openapi-time-format.mjs $$out/api.openapi.json && \
 		mv $$out/api.openapi.json openapi/api.openapi.json; status=$$?; rm -rf $$out; exit $$status
 	pnpm exec openapi-typescript openapi/api.openapi.json -o web/src/lib/generated/api.ts --silent
 	@# Generated into a scratch dir and synced by content, so an unchanged contract touches no

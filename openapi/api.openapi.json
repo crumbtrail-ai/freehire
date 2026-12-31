@@ -26907,8 +26907,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -26919,8 +26918,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -26931,8 +26929,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -26989,8 +26986,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27179,8 +27175,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27191,8 +27186,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27203,8 +27197,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27225,8 +27218,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27272,8 +27264,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27284,8 +27275,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27296,8 +27286,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27327,8 +27316,7 @@
           },
           "until": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -27377,8 +27365,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27389,8 +27376,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27401,8 +27387,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27413,8 +27398,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27775,8 +27759,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27801,8 +27784,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27900,8 +27882,7 @@
           "last_activity_at": {
             "type": "string",
             "format": "date-time",
-            "description": "Most recent recorded transition, or enqueue time for older attempts.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "Most recent recorded transition, or enqueue time for older attempts."
           }
         },
         "description": "One of the caller's automatic applications."
@@ -28268,8 +28249,7 @@
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "An answer to a free-text screening question, saved for the next form that asks it."
@@ -28356,8 +28336,7 @@
           },
           "date": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "amount_cents": {
             "type": "integer",
@@ -28402,14 +28381,12 @@
           "renews_at": {
             "type": "string",
             "format": "date-time",
-            "description": "Absent when the subscription is ending.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "Absent when the subscription is ending."
           },
           "ends_at": {
             "type": "string",
             "format": "date-time",
-            "description": "Set when the subscriber has cancelled.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "Set when the subscriber has cancelled."
           },
           "invoices": {
             "type": "array",
@@ -28439,8 +28416,7 @@
           },
           "date": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "amount_cents": {
             "type": "integer",
@@ -28531,13 +28507,11 @@
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -28832,13 +28806,11 @@
           },
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "topic": {
             "$ref": "#/components/schemas/BuddyMockTopic"
@@ -28893,8 +28865,7 @@
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "topic": {
             "type": "string"
@@ -29010,8 +28981,7 @@
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "local_start": {
             "type": "string"
@@ -29197,13 +29167,11 @@
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "local_start": {
             "type": "string"
@@ -29582,8 +29550,7 @@
           },
           "generated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "download_url": {
             "type": "string",
@@ -29591,8 +29558,7 @@
           },
           "url_expires_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "One finished bulk snapshot of the catalogue."
@@ -29645,15 +29611,13 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "last_success_at": {
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -29673,8 +29637,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -29752,15 +29715,13 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "last_success_at": {
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -29780,8 +29741,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -30154,13 +30114,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "company": {
             "$ref": "#/components/schemas/CompanyFeedbackSummary",
@@ -30271,8 +30229,7 @@
           "hiring_started_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When a company that had not been hiring started again; set only for those (sort=new).",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When a company that had not been hiring started again; set only for those (sort=new)."
           }
         }
       },
@@ -30506,8 +30463,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -30589,8 +30545,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -30653,8 +30608,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -30663,8 +30617,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "`unread` and `last_message_at` mean something on the list only; elsewhere they are 0 and null."
@@ -30720,8 +30673,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -30777,15 +30729,13 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "resolved_at": {
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -30823,8 +30773,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -30982,13 +30931,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "is_default": {
             "type": "boolean",
@@ -31095,13 +31042,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "A CV without its document."
@@ -31147,13 +31092,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "agent_session_id": {
             "type": "string",
@@ -31279,13 +31222,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "job_slug": {
             "type": "string"
@@ -31345,8 +31286,7 @@
           },
           "last_click_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "One traced link as the owner reads it."
@@ -31798,8 +31738,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -31810,8 +31749,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -31852,8 +31790,7 @@
           },
           "verified_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "email_confirmed": {
             "type": "boolean",
@@ -31869,8 +31806,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "A company account. `user_id` is the address the moderator and admin actions take."
@@ -31916,8 +31852,7 @@
           },
           "occurred_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -31975,14 +31910,12 @@
           "stage_changed_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When you last moved it; absent while it has never been moved.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When you last moved it; absent while it has never been moved."
           },
           "viewed_at": {
             "type": "string",
             "format": "date-time",
-            "description": "First review by a teammate, independent of the hiring stage.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "First review by a teammate, independent of the hiring stage."
           },
           "employer_notes": {
             "type": "string",
@@ -31995,8 +31928,7 @@
           "sent_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the application reached you.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When the application reached you."
           }
         },
         "description": "One application sent on freehire to one of the caller's vacancies."
@@ -32076,8 +32008,7 @@
           "created_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When this message first entered the conversation.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When this message first entered the conversation."
           },
           "request_key": {
             "type": "string",
@@ -32332,8 +32263,7 @@
           },
           "verified_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "email_confirmed": {
             "type": "boolean",
@@ -32349,8 +32279,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "tagline": {
             "type": "string"
@@ -32600,8 +32529,7 @@
           },
           "verified_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "email_confirmed": {
             "type": "boolean",
@@ -32617,8 +32545,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "website": {
             "type": "string",
@@ -32713,13 +32640,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "expires_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "An invitation whose link still works."
@@ -32769,8 +32694,7 @@
           },
           "joined_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "holder": {
             "type": "boolean"
@@ -32847,8 +32771,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -32983,8 +32906,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -33344,8 +33266,7 @@
           },
           "analysed_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "stale": {
             "type": "boolean"
@@ -33480,8 +33401,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -33656,8 +33576,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -33668,8 +33587,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -33680,8 +33598,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -33698,8 +33615,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -33791,8 +33707,7 @@
           },
           "received_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "read": {
             "type": "boolean"
@@ -33853,8 +33768,7 @@
           },
           "received_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "read": {
             "type": "boolean"
@@ -34002,8 +33916,7 @@
           },
           "received_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "read": {
             "type": "boolean"
@@ -34172,8 +34085,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34184,8 +34096,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34196,8 +34107,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34208,8 +34118,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34576,8 +34485,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34588,8 +34496,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34601,8 +34508,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34613,8 +34519,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34626,8 +34531,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34642,8 +34546,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34738,8 +34641,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34797,8 +34699,7 @@
           "posted_at": {
             "type": "string",
             "format": "date-time",
-            "description": "The effective posting date: the stated date, or the row's creation when the source gave none.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "The effective posting date: the stated date, or the row's creation when the source gave none."
           },
           "ghost": {
             "$ref": "#/components/schemas/JobGhost",
@@ -34837,8 +34738,7 @@
           "at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the change was recorded.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When the change was recorded."
           },
           "closed_reason": {
             "type": "string",
@@ -34870,8 +34770,7 @@
           "available_since": {
             "type": "string",
             "format": "date-time",
-            "description": "The oldest change the feed holds: it starts when it was introduced, and `since` cannot reach before it.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "The oldest change the feed holds: it starts when it was introduced, and `since` cannot reach before it."
           }
         }
       },
@@ -34950,8 +34849,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -34996,8 +34894,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -35274,8 +35171,7 @@
           "ats_checked_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the posting was last looked for on the employer's own ATS. Present only when the `ats_absent` criterion fired.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When the posting was last looked for on the employer's own ATS. Present only when the `ats_absent` criterion fired."
           }
         },
         "description": "Hedged \"is anyone actually hiring for this\" verdict, raised only when evidence fires —\nmost postings carry none, so an absent value means \"no signal\", never \"verified real\".\nAttached by `searchJobs`, `getJob` and the plain jobs list. NOT attached by\n`agentSearchJobs` or `getSimilarJobs`, so its absence on those two is not evidence\neither way."
@@ -35383,15 +35279,13 @@
           },
           "reviewed_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "created_at": {
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -35600,8 +35494,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -35772,8 +35665,7 @@
           },
           "received_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "invitation": {
             "type": "boolean"
@@ -35914,13 +35806,11 @@
           },
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "status": {
             "$ref": "#/components/schemas/MentorshipBookingStatus"
@@ -35977,13 +35867,11 @@
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "status": {
             "$ref": "#/components/schemas/MentorshipCalendarStatus"
@@ -36237,8 +36125,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "A mentor as a moderator sees them: the public shape plus the moderation state, never the meeting link."
@@ -36328,8 +36215,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "meeting_url": {
             "type": "string",
@@ -36445,8 +36331,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "id": {
             "type": "integer",
@@ -36724,8 +36609,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -36790,8 +36674,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -36802,8 +36685,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -37231,8 +37113,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "status": {
             "$ref": "#/components/schemas/PendingCompanyRelationStatus"
@@ -37294,8 +37175,7 @@
           },
           "resets_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "Usage against a limit for one metered feature today."
@@ -37350,8 +37230,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -37430,14 +37309,12 @@
           },
           "resets_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "pro_until": {
             "type": "string",
             "format": "date-time",
-            "description": "When the paid plan lapses, absent on the free plan.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "When the paid plan lapses, absent on the free plan."
           },
           "pro_source": {
             "$ref": "#/components/schemas/PlanSource",
@@ -37652,8 +37529,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -37664,8 +37540,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38060,8 +37935,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38072,8 +37946,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38176,8 +38049,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "subject_title": {
             "type": "string"
@@ -38339,8 +38211,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38381,8 +38252,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38393,8 +38263,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38537,8 +38406,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -38658,13 +38526,11 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "company": {
             "$ref": "#/components/schemas/CompanyFeedbackSummary",
@@ -39271,8 +39137,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -39283,8 +39148,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -39378,14 +39242,12 @@
           },
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "type": "string",
             "format": "date-time",
-            "description": "Absent for an all-day entry.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "Absent for an all-day entry."
           },
           "title": {
             "type": "string"
@@ -40082,8 +39944,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "`draft`, `pending_payment`, `pending_review`, `active`, `paused`, `exhausted`, `rejected` or `ended`."
@@ -40256,8 +40117,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -40748,8 +40608,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41112,8 +40971,7 @@
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "has_photo": {
             "type": "boolean",
@@ -41238,15 +41096,13 @@
           },
           "starts_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "ends_at": {
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41273,8 +41129,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41290,8 +41145,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41337,8 +41191,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41361,8 +41214,7 @@
           },
           "lastmod": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "One event page in the sitemap."
@@ -41409,8 +41261,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -41515,8 +41366,7 @@
           },
           "created_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
@@ -41585,8 +41435,7 @@
           "occurred_at": {
             "type": "string",
             "format": "date-time",
-            "description": "An instant, not a day: which day it falls on depends on the reader's clock.",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "description": "An instant, not a day: which day it falls on depends on the reader's clock."
           },
           "company_slug": {
             "type": "string"
@@ -41621,13 +41470,11 @@
         "properties": {
           "from": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "to": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           },
           "count": {
             "type": "integer",
@@ -41745,8 +41592,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41778,8 +41624,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41790,8 +41635,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41802,8 +41646,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41838,8 +41681,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41872,8 +41714,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -41884,8 +41725,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -42045,8 +41885,7 @@
           },
           "resets_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         },
         "description": "Today's AI use on the account's own model credential. No money: the plan bounds use."
@@ -42144,8 +41983,7 @@
           },
           "added_at": {
             "type": "string",
-            "format": "date-time",
-            "x-ogen-time-format": "2006-01-02T15:04:05.999999999Z07:00"
+            "format": "date-time"
           }
         }
       },
