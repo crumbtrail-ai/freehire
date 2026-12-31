@@ -11,7 +11,8 @@ x-app-env: &app-env
   GMAIL_TOKEN_KEY: "${GMAIL_TOKEN_KEY:-}"
   TRACER_LINK_SALT: "${TRACER_LINK_SALT:-}"
   SPONSORED_CLICK_KEY: "${SPONSORED_CLICK_KEY:-}"
-  FRONTEND_ORIGIN: "${PUBLIC_URL:-http://localhost:20300}"
+  FRONTEND_ORIGIN: "${PUBLIC_URL:-https://freehire.example.com}"
+  COOKIE_SECURE: "true"
   S3_ENDPOINT: "http://s3:9090"
   S3_BUCKET: "hire-resumes"
   S3_ACCESS_KEY: "s3mock"
@@ -22,6 +23,7 @@ x-app-env: &app-env
   AWS_ENDPOINT_URL_SESV2: "http://outside"
   NOTIFY_EMAIL_FROM: "notifications@freehire.example.com"
   ONBOARDING_REPLY_TO: "team@freehire.example.com"
+  MAILBOX_DOMAIN: "inbox.freehire.example.com"
   LLM_BASE_URL: "http://outside/v1"
   LLM_API_KEY: "local"
   LLM_MODEL: "local-model"
@@ -32,7 +34,7 @@ x-app-env: &app-env
   TELEGRAM_WEBHOOK_SECRET: "${TELEGRAM_WEBHOOK_SECRET:-}"
   STRIPE_SECRET_KEY: "${STRIPE_SECRET_KEY:-}"
   STRIPE_WEBHOOK_SECRET: "${STRIPE_WEBHOOK_SECRET:-}"
-  STRIPE_PRICE_IDS: "price_pro_month"
+  STRIPE_PRICE_IDS: "price_pro_month,price_pro_year"
   STRIPE_ULTRA_PRICE_IDS: "price_ultra_month"
   SUGGEST_TITLE_FLOOR: "2"
   SUGGEST_COMPANY_FLOOR: "2"
@@ -65,6 +67,14 @@ services:
       MEILI_NO_ANALYTICS: "true"
     volumes:
       - meilisearch_data:/meili_data
+
+  # Closing a posting edits its document in place, which the search engine keeps behind a switch.
+  meilisearch-init:
+    image: curlimages/curl:8.23.0
+    depends_on: [meilisearch]
+    environment:
+      KEY: "${MEILI_MASTER_KEY:?set it in .env}"
+    entrypoint: ["/bin/sh", "-c", "for i in $$(seq 60); do curl -sf -o /dev/null -X PATCH http://meilisearch:7700/experimental-features -H \"Authorization: Bearer $$KEY\" -H 'Content-Type: application/json' -d '{\"editDocumentsByFunction\":true}' && exit 0; sleep 1; done; exit 1"]
 
   redis:
     image: redis:8.2.1-alpine
@@ -144,14 +154,14 @@ services:
     networks: [default, internet]
     depends_on:
       app: { condition: service_started }
-      meilisearch: { condition: service_started }
+      meilisearch-init: { condition: service_completed_successfully }
 
   web:
     build:
       context: .
       dockerfile: web/Dockerfile
       args:
-        ORIGIN: "${PUBLIC_URL:-http://localhost:20300}"
+        ORIGIN: "${PUBLIC_URL:-https://freehire.example.com}"
     image: freehire-web:live
     restart: unless-stopped
     environment:

@@ -167,12 +167,27 @@ def stripe(h, path, q, form):
         sid = "cs_test_" + hashlib.md5(json.dumps(form, sort_keys=True).encode() + str(now).encode()).hexdigest()[:24]
         s = {"id": sid, "object": "checkout.session", "url": "https://checkout.stripe.com/c/pay/" + sid, "created": now, "status": "open", "payment_status": "unpaid", "mode": form.get("mode", "subscription"),
              "client_reference_id": form.get("client_reference_id"), "customer": form.get("customer"), "customer_email": form.get("customer_email"), "metadata": {k[9:-1]: v for k, v in form.items() if k.startswith("metadata[")},
+             "currency": "usd", "amount_total": int(form.get("line_items[0][price_data][unit_amount]") or {"price_pro_year": 8400, "price_ultra_month": 2900}.get(form.get("line_items[0][price]"), 900)), "customer_details": {"email": form.get("customer_email")},
              "_price": form.get("line_items[0][price]", "price_pro_month"), "_submeta": {k[28:-1]: v for k, v in form.items() if k.startswith("subscription_data[metadata][")}}
         SESSIONS[sid] = s
         return 200, s
+    if path == "/v1/checkout/sessions":
+        mine = [s for s in SESSIONS.values() if (not q.get("customer") or s["customer"] == q["customer"]) and (not q.get("status") or s["status"] == q["status"])]
+        return 200, {"object": "list", "data": mine, "has_more": False}
+    m = re.match(r"/v1/prices/(\w+)", path)
+    if m:
+        cents, every = {"price_pro_month": (900, "month"), "price_pro_year": (8400, "year"), "price_ultra_month": (2900, "month")}.get(m[1], (0, ""))
+        if not cents:
+            return 404, {"error": {"code": "resource_missing", "message": "No such price"}}
+        return 200, {"id": m[1], "object": "price", "active": True, "currency": "usd", "unit_amount": cents, "currency_options": {"usd": {"unit_amount": cents}, "eur": {"unit_amount": cents}}, "recurring": {"interval": every, "interval_count": 1}}
+    if path == "/v1/customers" and h.command == "POST":
+        key = h.headers.get("Idempotency-Key") or str(now)
+        return 200, {"id": "cus_" + hashlib.md5(key.encode()).hexdigest()[:14], "object": "customer", "email": form.get("email"), "created": now}
     m = re.match(r"/v1/checkout/sessions/(\w+)", path)
     if m:
         s = SESSIONS.get(m[1])
+        if s and path.endswith("/expire"):
+            s["status"] = "expired"
         return (200, s) if s else (404, {"error": {"code": "resource_missing", "message": "No such session"}})
     if path == "/v1/subscriptions":
         subs = [s for s in SUBS.values() if s["customer"] == q.get("customer")]
@@ -198,7 +213,10 @@ def pay(sid):
         return 404, {"error": "no such session"}
     now = int(time.time())
     cus = s["customer"] or "cus_" + sid[-14:]
-    end = now + 30 * 86400
+    if s["mode"] == "payment":
+        s.update(status="complete", payment_status="paid", customer=cus, payment_intent="pi_" + sid[-20:])
+        return 200, {"checkout": stripe_hook("checkout.session.completed", s)}
+    end = now + (365 if s["_price"].endswith("_year") else 30) * 86400
     sub = {"id": "sub_" + sid[-14:], "object": "subscription", "status": "active", "currency": "usd", "customer": cus, "current_period_end": end, "cancel_at": 0, "canceled_at": 0, "cancel_at_period_end": False, "created": now,
            "metadata": s["_submeta"], "latest_invoice": {"id": "in_" + sid[-14:], "status": "paid", "billing_reason": "subscription_create"},
            "items": {"object": "list", "data": [{"id": "si_" + sid[-14:], "current_period_end": end, "quantity": 1, "price": {"id": s["_price"]}}]}}
