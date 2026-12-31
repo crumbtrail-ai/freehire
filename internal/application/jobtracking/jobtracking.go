@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"strings"
 	"time"
 
 	"github.com/strelov1/freehire/internal/application/autoapply"
@@ -467,7 +468,17 @@ func (s *Service) Track(ctx context.Context, userID int64, slug string, stage, n
 	if err != nil {
 		return Interaction{}, err
 	}
-	return s.repo.TrackJob(ctx, userID, jobID, stage, notes, source)
+	return s.repo.TrackJob(ctx, userID, jobID, stage, tidyNotes(notes), source)
+}
+
+// tidyNotes drops the stray spaces a paste leaves behind, so the board's one-line preview reads
+// well. nil stays nil: it means "leave the notes as they are".
+func tidyNotes(notes *string) *string {
+	if notes == nil {
+		return nil
+	}
+	tidy := strings.Join(strings.Fields(*notes), " ")
+	return &tidy
 }
 
 // TrackApplication is Track for a caller holding the application's own id; the same
