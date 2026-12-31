@@ -344,10 +344,9 @@ func (r *Runner) collect(ctx context.Context, due []int64, stats *Stats) []*batc
 	return order
 }
 
-// validate re-checks one claimed nudge's triggering condition immediately before it
-// joins a batch, and holds it back inside the account's quiet hours. The re-check
-// keeps a nudge whose reason has gone away from being sent. It reports whether the
-// nudge is deliverable this pass.
+// validate loads one claimed nudge and holds it back inside the account's quiet hours.
+// It reports whether the nudge is deliverable this pass. The condition was checked when
+// the nudge was matched, in the same run.
 func (r *Runner) validate(ctx context.Context, id int64, stats *Stats) (db.GetNudgeForDeliveryRow, bool) {
 	info, err := r.store.GetNudgeForDelivery(ctx, id)
 	if err != nil {
@@ -355,16 +354,8 @@ func (r *Runner) validate(ctx context.Context, id int64, stats *Stats) (db.GetNu
 		r.release(ctx, id)
 		return info, false
 	}
-	if !r.actionable(info) {
-		n, err := r.store.CancelNudgeAtFire(ctx, id)
-		if err != nil {
-			log.Printf("nudge: cancel-at-fire %d: %v", id, err)
-			r.release(ctx, id)
-			return info, false
-		}
-		if n > 0 {
-			stats.Cancelled++
-		}
+	if !info.NotificationsEnabled && !withoutOptIn(Kind(info.Kind)) {
+		r.release(ctx, id)
 		return info, false
 	}
 	if deliverywindow.InQuietHours(r.now(), info.Timezone.String, pgconv.DurationPtr(info.QuietHoursStart), pgconv.DurationPtr(info.QuietHoursEnd)) {
