@@ -36,6 +36,7 @@ import (
 	"github.com/strelov1/freehire/internal/identity/accountdelete"
 	"github.com/strelov1/freehire/internal/identity/auth"
 	"github.com/strelov1/freehire/internal/identity/billing"
+	"github.com/strelov1/freehire/internal/identity/crumbtrail"
 	"github.com/strelov1/freehire/internal/identity/promo"
 	"github.com/strelov1/freehire/internal/identity/userprofile"
 	"github.com/strelov1/freehire/internal/ingest/boardresolve"
@@ -61,6 +62,7 @@ func Register(app *fiber.App, cfg Config) {
 		issuer:       auth.NewIssuer(cfg.JWTSecret, cfg.JWTTTL),
 		browserTools: browsertools.New(),
 	}
+	app.Use(crumbtrail.Identity(cfg.Pool, a.issuer))
 	app.Use(externalCaller(cfg.AuthIntrospectionSecret))
 	if cfg.APIUsage != nil {
 		app.Use(countAPIUsage(cfg.APIUsage))
