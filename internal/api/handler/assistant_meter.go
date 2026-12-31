@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 	"strconv"
 	"time"
 
@@ -11,6 +10,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/ai/plan"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // A turn is the unit charged, not the model call: the call count depends on how many tools the model
@@ -42,7 +42,7 @@ func (h *assistantHandlers) meterTurn(c *fiber.Ctx, sess assistant.Session) (tur
 	if sess.Preset == assistant.PresetTailor {
 		d, err := h.plans.AllowTurn(c.Context(), sess.UserID, sess.ID.String(), turns)
 		if err != nil {
-			log.Printf("plan: tailoring turn allowance for session %s: %v", sess.ID, err)
+			applog.Printf("plan: tailoring turn allowance for session %s: %v", sess.ID, err)
 			return turnCharge{}, false, nil
 		}
 		if d.Allowed {
@@ -52,7 +52,7 @@ func (h *assistantHandlers) meterTurn(c *fiber.Ctx, sess assistant.Session) (tur
 		// spend another of today's sessions, and only the standing carries that and its reset instant.
 		st, err := h.plans.Standing(c.Context(), sess.UserID, plan.FeatureTailor)
 		if err != nil {
-			log.Printf("plan: tailoring standing for user %d: %v", sess.UserID, err)
+			applog.Printf("plan: tailoring standing for user %d: %v", sess.UserID, err)
 			return turnCharge{}, false, nil
 		}
 		return turnCharge{}, true, refuseSessionCeiling(c, sess.ID.String(), d, st)
@@ -87,7 +87,7 @@ func (h *assistantHandlers) sessionTurns(c *fiber.Ctx, sess assistant.Session) (
 	}
 	turns, err := h.queries.CountAssistantUserTurns(c.Context(), sess.ID)
 	if err != nil {
-		log.Printf("plan: counting turns for session %s: %v", sess.ID, err)
+		applog.Printf("plan: counting turns for session %s: %v", sess.ID, err)
 		return 0, false
 	}
 	return int(turns), true
@@ -135,7 +135,7 @@ func (h *assistantHandlers) chargeTurn(c *fiber.Ctx, sess assistant.Session, n i
 	case isRefusal(err):
 		return turnCharge{}, true, refuse(c, d)
 	default:
-		log.Printf("plan: charging an assistant turn for user %d: %v", sess.UserID, err)
+		applog.Printf("plan: charging an assistant turn for user %d: %v", sess.UserID, err)
 		return turnCharge{}, false, nil
 	}
 }
@@ -182,7 +182,7 @@ func (h *assistantHandlers) releaseTurn(sess assistant.Session, charge turnCharg
 	ctx, cancel := context.WithTimeout(context.Background(), turnReleaseTimeout)
 	defer cancel()
 	if err := h.plans.Release(ctx, sess.UserID, charge.feature, charge.ref); err != nil {
-		log.Printf("plan: releasing an assistant turn for user %d: %v", sess.UserID, err)
+		applog.Printf("plan: releasing an assistant turn for user %d: %v", sess.UserID, err)
 	}
 }
 

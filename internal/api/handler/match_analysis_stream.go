@@ -4,13 +4,13 @@ import (
 	"bufio"
 	"context"
 	"fmt"
-	"log"
 	"net"
 	"runtime/debug"
 	"sync"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 	"github.com/strelov1/freehire/internal/platform/observability"
 	"github.com/valyala/fasthttp"
@@ -169,7 +169,7 @@ func (h *matchHandlers) StreamMatchAnalysis(c *fiber.Ctx) error {
 			stream.event("stream_error", map[string]string{"message": "analysis failed"})
 		})
 		start := time.Now()
-		log.Printf("matchanalysis: stream start user=%d job=%d has_cv=%v leader=%v", userID, job.ID, hasCV, claim.IsLeader())
+		applog.Printf("matchanalysis: stream start user=%d job=%d has_cv=%v leader=%v", userID, job.ID, hasCV, claim.IsLeader())
 		stream.event("meta", map[string]bool{"has_cv": hasCV})
 		if !hasCV {
 			return
@@ -204,7 +204,7 @@ func (h *matchHandlers) StreamMatchAnalysis(c *fiber.Ctx) error {
 			stream.event(string(e.Kind), capFinalEvent(e, blockers))
 		})
 		if err != nil {
-			log.Printf("matchanalysis: stream FAILED user=%d job=%d dur=%s events=%d: %v", userID, job.ID, time.Since(start).Round(time.Millisecond), events, err)
+			applog.Printf("matchanalysis: stream FAILED user=%d job=%d dur=%s events=%d: %v", userID, job.ID, time.Since(start).Round(time.Millisecond), events, err)
 			reportStreamFault(err)
 			stream.event("stream_error", map[string]string{"message": "analysis failed"})
 			return
@@ -220,11 +220,11 @@ func (h *matchHandlers) StreamMatchAnalysis(c *fiber.Ctx) error {
 				msg = "We couldn't read your CV, so there's nothing to compare this job against. Try uploading it again."
 				reason = "no banked experience — the CV's background parse produced none"
 			}
-			log.Printf("matchanalysis: stream EMPTY user=%d job=%d dur=%s events=%d: %s", userID, job.ID, time.Since(start).Round(time.Millisecond), events, reason)
+			applog.Printf("matchanalysis: stream EMPTY user=%d job=%d dur=%s events=%d: %s", userID, job.ID, time.Since(start).Round(time.Millisecond), events, reason)
 			stream.event("stream_error", map[string]string{"message": msg})
 			return
 		}
-		log.Printf("matchanalysis: stream DONE user=%d job=%d dur=%s events=%d overall=%d", userID, job.ID, time.Since(start).Round(time.Millisecond), events, analysis.OverallScore)
+		applog.Printf("matchanalysis: stream DONE user=%d job=%d dur=%s events=%d overall=%d", userID, job.ID, time.Since(start).Round(time.Millisecond), events, analysis.OverallScore)
 	}))
 	return nil
 }
@@ -308,7 +308,7 @@ func recoverStream(what string, terminal func()) {
 		return
 	}
 	observability.CapturePanic(context.Background(), r)
-	log.Printf("%s: panic: %v\n%s", what, r, debug.Stack())
+	applog.Printf("%s: panic: %v\n%s", what, r, debug.Stack())
 	if terminal != nil {
 		terminal()
 	}

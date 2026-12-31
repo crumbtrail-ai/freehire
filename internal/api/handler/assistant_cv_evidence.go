@@ -2,11 +2,11 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/strelov1/freehire/internal/candidate/experience"
 	"github.com/strelov1/freehire/internal/candidate/fitanalysis"
 	"github.com/strelov1/freehire/internal/candidate/matchanalysis"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // evidencedRequirement is a requirement plus what the candidate's bank already holds for it. The
@@ -65,7 +65,7 @@ func (h *assistantHandlers) evidenceFor(ctx context.Context, userID int64, reqs 
 			matches, err := h.experience.Retrieve(ctx, userID,
 				experience.Query{Text: r.Text}, evidencePerRequirement)
 			if err != nil {
-				log.Printf("assistant: bank retrieval for %q: %v", r.Text, err)
+				applog.Printf("assistant: bank retrieval for %q: %v", r.Text, err)
 			}
 			for _, m := range matches {
 				nc, nm := experience.Richness(m.Atom)

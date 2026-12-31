@@ -1,11 +1,11 @@
 package handler
 
 import (
-	"log"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/strelov1/freehire/internal/identity/auth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // ExtractResumeProfile turns an uploaded résumé into skill slugs, a seniority grade and
@@ -45,7 +45,7 @@ func (h *resumeHandlers) ExtractResumeProfile(c *fiber.Ctx) error {
 	if signedIn && h.userProfile != nil {
 		merged, err := h.userProfile.MergeResume(c.Context(), userID, prof.Categories, prof.Skills, prof.Seniority)
 		if err != nil {
-			log.Printf("resume: profile merge on extract failed for user %d: %v", userID, err)
+			applog.Printf("resume: profile merge on extract failed for user %d: %v", userID, err)
 		} else {
 			data["profile"] = merged
 		}
@@ -56,7 +56,7 @@ func (h *resumeHandlers) ExtractResumeProfile(c *fiber.Ctx) error {
 		if h.resume.Enabled() {
 			// Best-effort: log (never the résumé bytes) and still return the profile.
 			if _, err := h.storeCV(c.Context(), userID, up); err != nil {
-				log.Printf("resume: store on extract failed for user %d: %v", userID, err)
+				applog.Printf("resume: store on extract failed for user %d: %v", userID, err)
 			} else {
 				stored = true
 			}

@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"net/url"
 	"strconv"
 	"strings"
@@ -12,6 +11,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -86,7 +86,7 @@ type companyRef struct {
 func companyRelatives(ctx context.Context, q *db.Queries, slug string) (parent *companyRef, subs []companyRef) {
 	rows, err := q.ListCompanyRelatives(ctx, slug)
 	if err != nil {
-		log.Printf("companies: relatives of %q: %v", slug, err)
+		applog.Printf("companies: relatives of %q: %v", slug, err)
 		return nil, nil
 	}
 	for _, r := range rows {
@@ -234,7 +234,7 @@ func (h *companiesHandlers) ListCompanies(ctx context.Context, params apigen.Lis
 		if err == nil {
 			return companyListPage(items, total, limit, offset, vals)
 		}
-		log.Printf("companies: meili search fell back to postgres (q=%q): %v", search, err)
+		applog.Printf("companies: meili search fell back to postgres (q=%q): %v", search, err)
 	}
 
 	companies, err := h.queries.ListCompanies(ctx, db.ListCompaniesParams{

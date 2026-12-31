@@ -4,12 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"strings"
 	"time"
 	"unicode"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -122,7 +122,7 @@ func (h *assistantHandlers) unreadMailTool(origin string) assistant.Tool {
 			}
 			// The flags qualify a page already read; a failed lookup should not throw that page away.
 			if out.SyncPending, out.ReconnectNeeded, err = h.mail.gmailSyncState(ctx, userID); err != nil {
-				log.Printf("list_unread_mail: gmail sync state for user %d: %v", userID, err)
+				applog.Printf("list_unread_mail: gmail sync state for user %d: %v", userID, err)
 				out.SyncPending, out.ReconnectNeeded, out.GmailStateUnknown = false, false, true
 			}
 			for _, m := range page.Messages {

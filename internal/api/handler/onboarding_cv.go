@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 	"strings"
 	"time"
 
@@ -12,6 +11,7 @@ import (
 	"github.com/strelov1/freehire/internal/candidate/atscheck"
 	"github.com/strelov1/freehire/internal/candidate/resume"
 	"github.com/strelov1/freehire/internal/identity/auth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
 
@@ -144,13 +144,13 @@ func (h *resumeHandlers) onboardingModel(ctx context.Context, userID int64, sign
 	if signedIn {
 		var err error
 		if caller, err = h.llm.caller(ctx, userID, llm.Feature(tagCVOnboard)); err != nil {
-			log.Printf("onboarding cv: user %d: %v", userID, err)
+			applog.Printf("onboarding cv: user %d: %v", userID, err)
 			return out
 		}
 	}
 	b, err := h.structuredExtractor.As(caller).ExtractBrief(ctx, text)
 	if err != nil {
-		log.Printf("onboarding cv: user %d: %v", userID, err)
+		applog.Printf("onboarding cv: user %d: %v", userID, err)
 		return out
 	}
 	out.StructuredAvailable = true

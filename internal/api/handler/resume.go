@@ -4,13 +4,13 @@ import (
 	"context"
 	"errors"
 	"io"
-	"log"
 	"strings"
 	"time"
 	"unicode"
 
 	"github.com/go-faster/jx"
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/plan"
@@ -284,14 +284,14 @@ func (h *resumeHandlers) extractStructuredResume(userID int64, text string, uplo
 	success := false
 	defer func() { observability.RecordCVExtraction(success) }()
 	if h.structuredExtractor == nil || !h.structuredExtractor.Enabled() {
-		log.Printf("resume structured: user %d: skipped — extractor disabled (LLM unset)", userID)
+		applog.Printf("resume structured: user %d: skipped — extractor disabled (LLM unset)", userID)
 		if uploadedAt != nil {
 			_ = h.resume.MarkExtractFailed(context.Background(), userID, "extractor unavailable", *uploadedAt)
 		}
 		return
 	}
 	if uploadedAt == nil {
-		log.Printf("resume structured: user %d: skipped — missing upload stamp", userID)
+		applog.Printf("resume structured: user %d: skipped — missing upload stamp", userID)
 		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), resumeExtractLLMTimeout+30*time.Second)
@@ -299,20 +299,20 @@ func (h *resumeHandlers) extractStructuredResume(userID int64, text string, uplo
 	ctx = plan.WithFreeAI(ctx)
 	caller, err := h.llm.caller(ctx, userID, llm.Feature(tagCVExtract))
 	if err != nil {
-		log.Printf("resume structured: user %d: %v", userID, err)
+		applog.Printf("resume structured: user %d: %v", userID, err)
 		_ = h.resume.MarkExtractFailed(ctx, userID, "extract failed", *uploadedAt)
 		return
 	}
 	extractor := h.structuredExtractor.As(caller)
 	st, err := extractor.Extract(ctx, text)
 	if err != nil {
-		log.Printf("resume structured: user %d: %v", userID, err)
+		applog.Printf("resume structured: user %d: %v", userID, err)
 		_ = h.resume.MarkExtractFailed(ctx, userID, "extract failed", *uploadedAt)
 		return
 	}
 	h.fillProfileFromTitles(ctx, userID, st, *uploadedAt)
 	if err := h.resume.SetStructured(ctx, userID, st, extractor.ModelID(), *uploadedAt); err != nil {
-		log.Printf("resume structured persist: user %d: %v", userID, err)
+		applog.Printf("resume structured persist: user %d: %v", userID, err)
 		_ = h.resume.MarkExtractFailed(ctx, userID, "persist failed", *uploadedAt)
 		return
 	}
@@ -363,7 +363,7 @@ func (h *resumeHandlers) GetResume(ctx context.Context) (*apigen.GetResumeOK, er
 
 	row, err := h.resume.StructuredRow(ctx, userID)
 	if err != nil {
-		log.Printf("resume structured row: user %d: %v", userID, err)
+		applog.Printf("resume structured row: user %d: %v", userID, err)
 	} else {
 		es := resume.ResolveExtractStatus(row)
 		resp.ParseStatus = string(es.Status)
@@ -397,7 +397,7 @@ func (h *resumeHandlers) GetResume(ctx context.Context) (*apigen.GetResumeOK, er
 	if h.bank != nil {
 		history, err := h.bank.SeedHistory(ctx, userID)
 		if err != nil {
-			log.Printf("resume seed history: user %d: %v", userID, err)
+			applog.Printf("resume seed history: user %d: %v", userID, err)
 		} else {
 			st.Experience = history.Experience
 			st.Projects = history.Projects

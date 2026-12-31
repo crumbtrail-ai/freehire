@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/billing"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // storeSyncTimeout bounds the one provider call the sync route makes. Shorter than the webhook's: a person is waiting on it.
@@ -51,7 +51,7 @@ func (h *billingHandlers) SyncBillingStore(ctx context.Context) (*apigen.SyncBil
 
 	default:
 		// The provider is slow or down. The purchase is not lost (RevenueCat holds it, the reconciler will find it): try again.
-		log.Printf("billing: store sync for user %d failed: %v", userID, err)
+		applog.Printf("billing: store sync for user %d failed: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusServiceUnavailable, "could not reach the store provider")
 	}
 }

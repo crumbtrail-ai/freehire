@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 	"net/url"
 	"slices"
 	"time"
@@ -11,6 +10,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/engage/sponsored"
 	"github.com/strelov1/freehire/internal/job/jobview"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/search/search"
 )
@@ -64,7 +64,7 @@ func (h *searchHandlers) startSponsored(ctx context.Context, params search.Searc
 		picks, err := sponsored.Find(ctx, h.search, h.serving, params, sponsoredSlots, time.Now())
 		if err != nil {
 			// The organic answer is never failed for an ad.
-			log.Printf("search: sponsored lookup: %v", err)
+			applog.Printf("search: sponsored lookup: %v", err)
 			picks = nil
 		}
 		out <- picks

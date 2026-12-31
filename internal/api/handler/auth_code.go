@@ -3,12 +3,12 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/accounts"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // Passwordless sign-in by a mailed code. Both routes answer the same for a registered and
@@ -38,7 +38,7 @@ func signInCodeError(err error) error {
 func (h *authHandlers) RequestSignInCode(ctx context.Context, req *apigen.AuthSignInCodeRequest) error {
 	err := h.accounts.RequestSignInCode(ctx, req.Email.Value)
 	if errors.Is(err, accounts.ErrMailUnavailable) {
-		log.Printf("auth: sign-in code for %q not sent: %v", maskEmail(req.Email.Value), err)
+		applog.Printf("auth: sign-in code for %q not sent: %v", maskEmail(req.Email.Value), err)
 		return nil
 	}
 	if err != nil {

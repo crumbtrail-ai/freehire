@@ -2,11 +2,11 @@ package handler
 
 import (
 	"context"
-	"log"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -22,7 +22,7 @@ func StartSiteStatusSampler(ctx context.Context, pool *pgxpool.Pool, queries *db
 	sample := func() {
 		site, _ := currentSiteHealth(ctx, pool)
 		if err := queries.RecordSiteStatusSample(ctx, severityFromStatus(providerStatus(site.Status))); err != nil {
-			log.Printf("site-status sampler: record: %v", err)
+			applog.Printf("site-status sampler: record: %v", err)
 		}
 	}
 	go func() {

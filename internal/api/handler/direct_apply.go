@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"net/http"
 	"strings"
 
@@ -17,6 +16,7 @@ import (
 	"github.com/strelov1/freehire/internal/engage/emailnotify"
 	"github.com/strelov1/freehire/internal/identity/auth"
 	"github.com/strelov1/freehire/internal/ingest/directapply"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // directApplyHandlers serve the application form of an employer vacancy that takes
@@ -121,7 +121,7 @@ func directApplyError(err error) error {
 	case errors.Is(err, directapply.ErrInvalid):
 		return fiber.NewError(fiber.StatusBadRequest, strings.TrimPrefix(err.Error(), directapply.ErrInvalid.Error()+": "))
 	case errors.Is(err, directapply.ErrDelivery):
-		log.Printf("directapply: %v", err)
+		applog.Printf("directapply: %v", err)
 		return fiber.NewError(fiber.StatusBadGateway, directapply.ErrDelivery.Error())
 	}
 	for _, m := range directApplyStatus {

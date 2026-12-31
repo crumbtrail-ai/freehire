@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"log"
 	"net/url"
 	"slices"
 	"sort"
@@ -12,6 +11,7 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 	"golang.org/x/sync/errgroup"
 	"golang.org/x/sync/singleflight"
@@ -447,7 +447,7 @@ func (h *searchHandlers) nameCompanies(ctx context.Context, top []companyFacetVa
 		}
 		rows, err := h.companyNames.CompanyNamesBySlugs(ctx, slugs)
 		if err != nil {
-			log.Printf("facets: company names unavailable, using slugs: %v", err)
+			applog.Printf("facets: company names unavailable, using slugs: %v", err)
 		}
 		for _, r := range rows {
 			names[r.Slug] = r.Name

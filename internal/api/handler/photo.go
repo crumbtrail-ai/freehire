@@ -4,13 +4,13 @@ import (
 	"context"
 	"errors"
 	"io"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/candidate/headshot"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // photoHandlers serve the member's headshot: the one image the CV templates that print a
@@ -176,7 +176,7 @@ func headshotForTemplate(ctx context.Context, photos *headshot.Store, userID int
 	photo, err := photos.Get(ctx, userID)
 	if err != nil {
 		if !errors.Is(err, headshot.ErrNotStored) {
-			log.Printf("cv render: headshot for user %d: %v", userID, err)
+			applog.Printf("cv render: headshot for user %d: %v", userID, err)
 		}
 		return nil
 	}

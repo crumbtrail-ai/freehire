@@ -4,13 +4,13 @@ import (
 	"bufio"
 	"context"
 	"errors"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/strelov1/freehire/internal/ai/assistant"
 	"github.com/strelov1/freehire/internal/identity/auth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/valyala/fasthttp"
 )
@@ -70,7 +70,7 @@ func (h *assistantHandlers) streamContinue(c *fiber.Ctx, sess assistant.Session,
 func (h *assistantHandlers) narratedByRetry(ctx context.Context, sess assistant.Session) {
 	transcript, err := h.queries.ListAssistantMessages(ctx, sess.ID)
 	if err != nil {
-		log.Printf("assistant: apply session %s: reading the transcript after a retry: %v", sess.ID, err)
+		applog.Printf("assistant: apply session %s: reading the transcript after a retry: %v", sess.ID, err)
 		return
 	}
 	// Asked of the turn's inputs, not of every non-assistant row: a retried turn that called a
@@ -87,7 +87,7 @@ func (h *assistantHandlers) narratedByRetry(ctx context.Context, sess assistant.
 	}
 	cursor, unseen, err := h.unnarrated(ctx, sess)
 	if err != nil {
-		log.Printf("assistant: apply session %s: reading the narration cursor: %v", sess.ID, err)
+		applog.Printf("assistant: apply session %s: reading the narration cursor: %v", sess.ID, err)
 		return
 	}
 	last := cursor
@@ -102,7 +102,7 @@ func (h *assistantHandlers) narratedByRetry(ctx context.Context, sess assistant.
 		return
 	}
 	if err := h.advanceNarrated(ctx, sess, cursor, last.Int64); err != nil {
-		log.Printf("assistant: apply session %s: moving the narration cursor after a retry: %v", sess.ID, err)
+		applog.Printf("assistant: apply session %s: moving the narration cursor after a retry: %v", sess.ID, err)
 	}
 }
 
@@ -265,7 +265,7 @@ func (h *assistantHandlers) streamSSE(
 			// The loop already emitted its terminal error event; this is for the exception log, which
 			// would never learn of it: this handler returned nil long ago, so RenderError never sees the
 			// failure and the access log keeps the 200.
-			log.Printf("assistant: turn failed session=%s: %v", sess.ID, err)
+			applog.Printf("assistant: turn failed session=%s: %v", sess.ID, err)
 			reportStreamFault(err)
 		}
 	}))

@@ -3,11 +3,11 @@ package handler
 import (
 	"context"
 	"fmt"
-	"log"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/assistant"
@@ -77,7 +77,7 @@ func (h *assistantHandlers) advanceNarrated(ctx context.Context, sess assistant.
 		Previous:        previous,
 	})
 	if err == nil && moved == 0 {
-		log.Printf("assistant: apply session %s cursor moved under a running narration", sess.ID)
+		applog.Printf("assistant: apply session %s cursor moved under a running narration", sess.ID)
 	}
 	return err
 }

@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/identity/accountdelete"
 	"github.com/strelov1/freehire/internal/identity/auth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // accountEraser erases an account and everything it owns. Satisfied by
@@ -61,7 +61,7 @@ func (h *authHandlers) DeleteAccount(c *fiber.Ctx) error {
 			return fiber.NewError(fiber.StatusServiceUnavailable, "could not erase your stored files; nothing was deleted, please try again")
 		}
 		if errors.Is(err, accountdelete.ErrBillingUnavailable) {
-			log.Printf("deleting user %d: %v", userID, err)
+			applog.Printf("deleting user %d: %v", userID, err)
 			return fiber.NewError(fiber.StatusServiceUnavailable, "could not cancel your subscription; nothing was deleted, please try again")
 		}
 		return err

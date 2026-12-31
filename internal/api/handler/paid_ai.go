@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/plan"
@@ -99,7 +99,7 @@ func checkPaidAI(c *fiber.Ctx, plans paidEntitlement, userID int64, feature plan
 		return false, refusePaidAI(c, plans, userID, tier, feature)
 	}
 	if err != nil {
-		log.Printf("plan: paid entitlement for user %d: %v", userID, err)
+		applog.Printf("plan: paid entitlement for user %d: %v", userID, err)
 		return false, fiber.NewError(fiber.StatusServiceUnavailable, "plan information is unavailable")
 	}
 	c.SetUserContext(plan.WithPaidAI(c.UserContext()))
@@ -118,7 +118,7 @@ func refusePaidAI(c *fiber.Ctx, plans paidEntitlement, userID int64, tier plan.T
 		if err == nil {
 			return refuseStanding(c, st)
 		}
-		log.Printf("plan: standing for a paid-AI refusal, user %d on %s: %v", userID, feature, err)
+		applog.Printf("plan: standing for a paid-AI refusal, user %d on %s: %v", userID, feature, err)
 	}
 	body := fiber.Map{"error": refusalMessage(feature, false, false)}
 	if hasSomethingToBuy(tier) {
@@ -169,13 +169,13 @@ func recordPaywallHit(c *fiber.Ctx, plans paidEntitlement, userID int64, feature
 		defer paywallWrites.Done()
 		defer func() {
 			if r := recover(); r != nil {
-				log.Printf("plan: paywall hit for user %d on %s panicked: %v", userID, label, r)
+				applog.Printf("plan: paywall hit for user %d on %s panicked: %v", userID, label, r)
 			}
 		}()
 		ctx, cancel := context.WithTimeout(ctx, paywallWriteTimeout)
 		defer cancel()
 		if err := plans.RecordPaywallHit(ctx, userID, label, job); err != nil {
-			log.Printf("plan: record paywall hit for user %d on %s: %v", userID, label, err)
+			applog.Printf("plan: record paywall hit for user %d on %s: %v", userID, label, err)
 		}
 	}()
 }

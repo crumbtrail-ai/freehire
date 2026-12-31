@@ -17,6 +17,7 @@ import (
 	"github.com/strelov1/freehire/internal/identity/accounts"
 	"github.com/strelov1/freehire/internal/ingest/directapply"
 	"github.com/strelov1/freehire/internal/ingest/employer"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -51,7 +52,7 @@ func newAPIMail(cfg Config, queries *db.Queries, accountsSvc *accounts.Service, 
 	}
 	ec, err := emailnotify.NewClient(context.Background(), cfg.AWSRegion)
 	if err != nil {
-		log.Printf("referral: email pinger disabled: %v", err)
+		applog.Printf("referral: email pinger disabled: %v", err)
 		return m
 	}
 	m.client = ec

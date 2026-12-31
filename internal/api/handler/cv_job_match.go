@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
@@ -131,7 +131,7 @@ func (h *cvHandlers) cvJobMatchUnavailable(err error) (*apigen.GetCVJobMatchOK, 
 	if errors.Is(err, errNoRenderer) {
 		reason = "CV rendering is not available"
 	} else {
-		log.Printf("cv job-match: %v", err)
+		applog.Printf("cv job-match: %v", err)
 	}
 	return &apigen.GetCVJobMatchOK{Data: apigen.CvJobMatch{Available: false, Reason: apigen.NewOptString(reason)}}, nil
 }

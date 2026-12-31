@@ -2,10 +2,10 @@ package handler
 
 import (
 	"context"
-	"log"
 	"strings"
 	"time"
 
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/search/suggest"
 )
 
@@ -38,7 +38,7 @@ func (h *searchHandlers) recordQuery(raw string) {
 		ctx, cancel := context.WithTimeout(context.Background(), searchRecordTimeout)
 		defer cancel()
 		if err := h.queries.RecordSearchQuery(ctx, q); err != nil {
-			log.Printf("search: record query: %v", err)
+			applog.Printf("search: record query: %v", err)
 		}
 	}()
 }

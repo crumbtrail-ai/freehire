@@ -4,11 +4,11 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"time"
 
 	"github.com/strelov1/freehire/internal/candidate/headshot"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/safehttp"
 )
 
@@ -40,7 +40,7 @@ func (h *authHandlers) adoptProviderPhoto(ctx context.Context, userID int64, pic
 	ctx, cancel := context.WithTimeout(ctx, providerPhotoTimeout)
 	defer cancel()
 	if err := adoptPhoto(ctx, h.photos, providerPhotoClient, userID, pictureURL); err != nil {
-		log.Printf("oauth: provider photo for user %d: %v", userID, err)
+		applog.Printf("oauth: provider photo for user %d: %v", userID, err)
 	}
 }
 

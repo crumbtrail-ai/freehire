@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
@@ -17,6 +16,7 @@ import (
 	"github.com/strelov1/freehire/internal/candidate/fitanalysis"
 	"github.com/strelov1/freehire/internal/candidate/matchanalysis"
 	"github.com/strelov1/freehire/internal/candidate/resume"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
 
@@ -125,10 +125,10 @@ func (h *referralMessageHandlers) Stream(c *fiber.Ctx) error {
 			if !errors.Is(err, context.Canceled) {
 				if err != nil {
 					// Provider errors can include the prompt. Report only their type.
-					log.Printf("referral: draft failed for user %d job %d: %T", userID, job.ID, err)
+					applog.Printf("referral: draft failed for user %d job %d: %T", userID, job.ID, err)
 					reportStreamFault(fmt.Errorf("referral draft failed: %T", err))
 				} else {
-					log.Printf("referral: draft returned no message for user %d job %d", userID, job.ID)
+					applog.Printf("referral: draft returned no message for user %d job %d", userID, job.ID)
 					reportStreamFault(errors.New("referral draft returned no message"))
 				}
 				stream.event("stream_error", letterErrorEvent{Error: referralDraftFailure})

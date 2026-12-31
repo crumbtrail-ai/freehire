@@ -2,9 +2,9 @@ package handler
 
 import (
 	"context"
-	"log"
 	"time"
 
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/search/search"
 )
 
@@ -35,7 +35,7 @@ func (h *searchHandlers) dropPendingRemovals(ctx context.Context, res search.Sea
 	defer cancel()
 	gone, err := h.removals.ListPendingSearchRemovals(ctx, ids)
 	if err != nil {
-		log.Printf("search: read pending removals: %v", err)
+		applog.Printf("search: read pending removals: %v", err)
 		return res
 	}
 	if len(gone) == 0 {

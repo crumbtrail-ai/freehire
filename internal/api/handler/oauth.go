@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"net/url"
 	"sort"
 	"strings"
@@ -13,6 +12,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/auth/oauth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // requestOrigin returns the origin for this request's OAuth redirect URLs. The Host is
@@ -208,7 +208,7 @@ func (h *authHandlers) OAuthExchange(c *fiber.Ctx) error {
 // sign-in started with the generic auth_error marker (never a JSON error page).
 // Mobile flows bounce to the app's custom scheme; web flows to the SPA path.
 func (h *authHandlers) oauthFail(c *fiber.Ctx, provider, returnTo string, mobile bool, err error) error {
-	log.Printf("oauth %s: sign-in failed: %v", provider, err)
+	applog.Printf("oauth %s: sign-in failed: %v", provider, err)
 	if mobile {
 		return c.Redirect(oauth.MobileCallbackURL+"?auth_error=oauth", fiber.StatusFound)
 	}

@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"slices"
 	"strconv"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/ai/plan"
@@ -64,7 +64,7 @@ func (h *recruiterContactHandlers) FindRecruiterContacts(ctx context.Context, pa
 	if err != nil {
 		// Fails closed, unlike the AI meters: an unmeasured view is a paid lookup at a third party,
 		// and the daily count is what the two plans differ on.
-		log.Printf("plan: charging recruiter contacts for user %d: %v", userID, err)
+		applog.Printf("plan: charging recruiter contacts for user %d: %v", userID, err)
 		return nil, fiber.NewError(fiber.StatusServiceUnavailable, "recruiter contacts are unavailable right now")
 	}
 
@@ -79,7 +79,7 @@ func (h *recruiterContactHandlers) FindRecruiterContacts(ctx context.Context, pa
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		log.Printf("recruiter-contacts: job %d: %v", job.ID, err)
+		applog.Printf("recruiter-contacts: job %d: %v", job.ID, err)
 		return nil, fiber.NewError(fiber.StatusServiceUnavailable, "recruiter contacts are unavailable right now, try again later")
 	}
 
@@ -152,7 +152,7 @@ func (h *recruiterContactHandlers) store(ctx context.Context, jobID int64, conta
 		})
 	}
 	if err != nil {
-		log.Printf("recruiter-contacts: caching job %d: %v", jobID, err)
+		applog.Printf("recruiter-contacts: caching job %d: %v", jobID, err)
 	}
 }
 
@@ -162,6 +162,6 @@ func (h *recruiterContactHandlers) release(userID int64, ref string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := h.plans.Release(ctx, userID, plan.FeatureRecruiterContact, ref); err != nil {
-		log.Printf("plan: releasing recruiter contacts for user %d: %v", userID, err)
+		applog.Printf("plan: releasing recruiter contacts for user %d: %v", userID, err)
 	}
 }

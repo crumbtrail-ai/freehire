@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"fmt"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -13,6 +12,7 @@ import (
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/application/viewlog"
 	"github.com/strelov1/freehire/internal/ingest/catalogstats"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/cache"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
@@ -244,7 +244,7 @@ func (h *statsHandlers) engagementCounts(ctx context.Context) (db.GetEngagementS
 func (h *statsHandlers) viewTotals(ctx context.Context) (viewlog.Totals, error) {
 	t, found, err := viewlog.LoadTotals(ctx, h.cache)
 	if err != nil {
-		log.Printf("stats: reading the published view totals: %v (summing the rollup instead)", err)
+		applog.Printf("stats: reading the published view totals: %v (summing the rollup instead)", err)
 	}
 	if found {
 		return t, nil

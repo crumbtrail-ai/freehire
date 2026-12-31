@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -10,6 +9,7 @@ import (
 	"github.com/strelov1/freehire/internal/ai/llmkey"
 	"github.com/strelov1/freehire/internal/ai/plan"
 	"github.com/strelov1/freehire/internal/api/apigen"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // usageHandlers serves the caller's own AI spend, read from the gateway, which prices a
@@ -62,7 +62,7 @@ func (h *usageHandlers) usage(ctx context.Context, userID int64) apigen.Usage {
 	// worth the dead credentials.
 	act, err := h.gateway.Activity(ctx, h.keys.Stored(ctx, userID).ID, plan.Day(now), now)
 	if err != nil {
-		log.Printf("usage: read activity for user %d: %v", userID, err)
+		applog.Printf("usage: read activity for user %d: %v", userID, err)
 		return out
 	}
 	out.Requests, out.Failed, out.Tokens = int64(act.Requests), int64(act.Failed), int64(act.Tokens)

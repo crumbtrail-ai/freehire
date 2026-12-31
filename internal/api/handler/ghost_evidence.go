@@ -2,10 +2,10 @@ package handler
 
 import (
 	"context"
-	"log"
 	"time"
 
 	"github.com/strelov1/freehire/internal/job/ghost"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 )
 
@@ -57,8 +57,8 @@ func ghostEvidenceFor(ctx context.Context, q *db.Queries, jobIDs []int64) map[in
 // the real ones.
 func logGhostLookup(ctx context.Context, stage string, jobs int, err error) {
 	if cause := ctx.Err(); cause != nil {
-		log.Printf("ghost: %s for %d jobs abandoned (%v) — signal omitted", stage, jobs, cause)
+		applog.Printf("ghost: %s for %d jobs abandoned (%v) — signal omitted", stage, jobs, cause)
 		return
 	}
-	log.Printf("ghost: %s for %d jobs failed, serving the page without the outcome tier: %v", stage, jobs, err)
+	applog.Printf("ghost: %s for %d jobs failed, serving the page without the outcome tier: %v", stage, jobs, err)
 }

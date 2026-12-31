@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -12,6 +11,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/candidate/coverletter"
 	"github.com/strelov1/freehire/internal/candidate/fitanalysis"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
 
@@ -116,7 +116,7 @@ func (h *cvHandlers) StreamCVCoverLetter(c *fiber.Ctx) error {
 		}
 
 		if err != nil && !errors.Is(err, coverletter.ErrNoPublishableEvidence) {
-			log.Printf("coverletter: streaming for user %d job %d: %v", userID, jobID, err)
+			applog.Printf("coverletter: streaming for user %d job %d: %v", userID, jobID, err)
 			// RenderError never sees a fault raised inside the writer, so without this the
 			// only trace of a streamed failure is that log line.
 			reportStreamFault(err)

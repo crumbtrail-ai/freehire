@@ -11,6 +11,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/jackc/pgx/v5"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/regexp"
 
 	"github.com/strelov1/freehire/internal/engage/telegramnotify"
@@ -157,13 +158,13 @@ func (h *telegramHandlers) TelegramWebhook(c *fiber.Ctx) error {
 
 	userID, err := h.telegramLinks.Parse(token)
 	if err != nil {
-		log.Printf("telegram webhook: invalid link token: %v", err)
+		applog.Printf("telegram webhook: invalid link token: %v", err)
 		h.sendTelegram(c.Context(), chatID, "⚠️ This link is invalid or has expired. Open the link again from the site.")
 		return c.SendStatus(fiber.StatusOK)
 	}
 
 	if err := h.queries.UpsertTelegramLink(c.Context(), db.UpsertTelegramLinkParams{UserID: userID, ChatID: chatID}); err != nil {
-		log.Printf("telegram webhook: upsert link user=%d: %v", userID, err)
+		applog.Printf("telegram webhook: upsert link user=%d: %v", userID, err)
 		h.sendTelegram(c.Context(), chatID, "⚠️ Something went wrong linking your account. Please try again.")
 		return c.SendStatus(fiber.StatusOK)
 	}
@@ -175,7 +176,7 @@ func (h *telegramHandlers) TelegramWebhook(c *fiber.Ctx) error {
 // sendTelegram posts msg to the chat, logging (not surfacing) a send failure.
 func (h *telegramHandlers) sendTelegram(ctx context.Context, chatID int64, msg string) {
 	if err := h.telegramBot.SendMessage(ctx, chatID, msg); err != nil {
-		log.Printf("telegram: send to chat=%d: %v", chatID, err)
+		applog.Printf("telegram: send to chat=%d: %v", chatID, err)
 	}
 }
 
@@ -216,13 +217,13 @@ func (h *telegramHandlers) processTelegramContribution(chatID int64, rawURL stri
 		return
 	}
 	if err != nil {
-		log.Printf("telegram: resolve chat=%d: %v", chatID, err)
+		applog.Printf("telegram: resolve chat=%d: %v", chatID, err)
 		return
 	}
 
 	out, err := h.intake.Resolve(ctx, userID, rawURL, contribution.SurfaceTelegram)
 	if err != nil {
-		log.Printf("telegram: intake user=%d: %v", userID, err)
+		applog.Printf("telegram: intake user=%d: %v", userID, err)
 		h.sendTelegram(ctx, chatID, "⚠️ Something went wrong. Please try again.")
 		return
 	}

@@ -2,11 +2,11 @@ package handler
 
 import (
 	"context"
-	"log"
 	"net/url"
 	"slices"
 	"strconv"
 
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/search/search"
 )
 
@@ -74,7 +74,7 @@ func (h *searchHandlers) appliedCompanyExclusionFor(ctx context.Context, userID 
 	}
 	slugs, err := h.appliedCompanies.AppliedCompanySlugs(ctx, userID)
 	if err != nil {
-		log.Printf("search: hide_applied_companies: read applied companies of user %d: %v", userID, err)
+		applog.Printf("search: hide_applied_companies: read applied companies of user %d: %v", userID, err)
 		return "", true
 	}
 	// The answer now depends on who asked, under a URL that does not say so.
@@ -111,7 +111,7 @@ func (h *searchHandlers) seenExclusionFor(ctx context.Context, userID int64, val
 	}
 	ids, err = h.seen.ExcludedJobIDs(ctx, userID)
 	if err != nil {
-		log.Printf("search: hide_seen: read seen jobs of user %d: %v", userID, err)
+		applog.Printf("search: hide_seen: read seen jobs of user %d: %v", userID, err)
 		return nil, true
 	}
 	// The answer depends on who asked, under a URL that does not say so.

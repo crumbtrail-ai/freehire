@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"strings"
 	"time"
 
@@ -15,6 +14,7 @@ import (
 	"github.com/strelov1/freehire/internal/ai/plan"
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/auth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 	"github.com/strelov1/freehire/internal/platform/observability"
 )
@@ -211,7 +211,7 @@ func (h *assistantHandlers) runFitTool(ctx context.Context, userID int64, slug s
 		}
 		return fitDone(o.ok)
 	case <-wait.C:
-		log.Printf("fit_analysis_run: user %d still running after %s, answering running", userID, fitToolWait)
+		applog.Printf("fit_analysis_run: user %d still running after %s, answering running", userID, fitToolWait)
 		return fitRunResult{
 			Status:  "running",
 			Message: "The analysis is still running. It is cached for this vacancy when it finishes, usually within a few minutes.",

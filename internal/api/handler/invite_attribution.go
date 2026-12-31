@@ -1,12 +1,12 @@
 package handler
 
 import (
-	"log"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/strelov1/freehire/internal/identity/promo"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // withInvites gives the auth handlers the discount service, so a registration can be
@@ -36,7 +36,7 @@ func (h *authHandlers) attributeInvite(c *fiber.Ctx, userID int64) {
 
 	if err := h.invites.Attribute(c.Context(), userID, code); err != nil {
 		// Left in place on failure: clearing it would lose the only record of the inviter.
-		log.Printf("promo: attributing user %d: %v", userID, err)
+		applog.Printf("promo: attributing user %d: %v", userID, err)
 		return
 	}
 	h.clearAttributionCookie(c)

@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strconv"
 	"time"
 
@@ -14,6 +13,7 @@ import (
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/application/maillink"
 	"github.com/strelov1/freehire/internal/application/mailreply"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/llm"
 )
 
@@ -68,7 +68,7 @@ func (h *inboxHandlers) DraftEmailReply(ctx context.Context, params apigen.Draft
 		}
 		if errors.Is(err, mailreply.ErrModel) {
 			// Provider errors can quote the prompt, which holds the sender's mail: never log err.
-			log.Printf("mail-reply: user %d email %d: the model gave no usable draft", userID, msg.ID)
+			applog.Printf("mail-reply: user %d email %d: the model gave no usable draft", userID, msg.ID)
 			return nil, fiber.NewError(fiber.StatusBadGateway, "could not draft a reply right now")
 		}
 		return nil, err
@@ -95,7 +95,7 @@ func (h *inboxHandlers) chargeReply(ctx context.Context, userID, emailID int64) 
 		r := decisionRefusal(d)
 		return "", &r
 	default:
-		log.Printf("plan: charging a reply draft for user %d: %v", userID, err)
+		applog.Printf("plan: charging a reply draft for user %d: %v", userID, err)
 		return "", nil
 	}
 }
@@ -109,6 +109,6 @@ func (h *inboxHandlers) releaseReply(userID int64, ref string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := h.plans.Release(ctx, userID, plan.FeatureMailReply, ref); err != nil {
-		log.Printf("plan: releasing a reply draft for user %d: %v", userID, err)
+		applog.Printf("plan: releasing a reply draft for user %d: %v", userID, err)
 	}
 }

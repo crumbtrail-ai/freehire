@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
 	"strconv"
 	"time"
 
@@ -18,6 +17,7 @@ import (
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/dict/skilltag"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/pgconv"
 )
@@ -132,7 +132,7 @@ func (h *assistantHandlers) PostAutoApplyTailor(c *fiber.Ctx) error {
 	}
 
 	if err := h.cv.reseedBaseIfStaleVsUpload(c.Context(), userID, uuid.Nil); err != nil {
-		log.Printf("auto-apply: base refresh before tailor bootstrap user=%d: %v", userID, err)
+		applog.Printf("auto-apply: base refresh before tailor bootstrap user=%d: %v", userID, err)
 	}
 	_, tailored, _, err := h.cv.cvStore.Tailor(c.Context(), userID, job.ID, uuid.Nil, tailoredCVTitle(job.Title), h.cv.seedSource(), skilltag.PreferredFromText(job.Description))
 	if errors.Is(err, cv.ErrNoResume) {
@@ -157,7 +157,7 @@ func (h *assistantHandlers) PostAutoApplyTailor(c *fiber.Ctx) error {
 	// so resuming one costs nothing further.
 	if justStarted {
 		if _, err := h.plans.StartSession(c.Context(), userID, sessionID); err != nil {
-			log.Printf("plan: charging a tailoring session (auto-apply) user=%d session=%s: %v", userID, sessionID, err)
+			applog.Printf("plan: charging a tailoring session (auto-apply) user=%d session=%s: %v", userID, sessionID, err)
 		}
 	}
 
@@ -194,7 +194,7 @@ func (h *assistantHandlers) PostAutoApplyTailor(c *fiber.Ctx) error {
 	noop := func(assistant.Event) {}
 
 	if err := h.runAutopilotToCompletion(ctx, analysis, sess, job.Description, runner, reg, system, noop); err != nil {
-		log.Printf("auto-apply: tailoring run for queue entry %d (cv %s): %v", queueID, tailored.ID, err)
+		applog.Printf("auto-apply: tailoring run for queue entry %d (cv %s): %v", queueID, tailored.ID, err)
 		h.recordTailoringFailure(c, queueID, err)
 		// Return the CAUSE, not a phrased 500: the streamed autopilot reports the same error
 		// (reportStreamFault in assistant.go). Unwrapped so classify still sees
@@ -206,7 +206,7 @@ func (h *assistantHandlers) PostAutoApplyTailor(c *fiber.Ctx) error {
 		ID: queueID, TailoredCvID: &tailored.ID,
 	})
 	if err != nil {
-		log.Printf("auto-apply: recording tailored cv for queue entry %d: %v", queueID, err)
+		applog.Printf("auto-apply: recording tailored cv for queue entry %d: %v", queueID, err)
 		return fiber.NewError(fiber.StatusInternalServerError, "could not record the tailored cv")
 	}
 	if affected == 0 {
@@ -217,7 +217,7 @@ func (h *assistantHandlers) PostAutoApplyTailor(c *fiber.Ctx) error {
 
 	rec, err := h.cv.cvStore.Get(c.Context(), tailored.ID, userID)
 	if err != nil {
-		log.Printf("auto-apply: re-reading tailored cv %s after run: %v", tailored.ID, err)
+		applog.Printf("auto-apply: re-reading tailored cv %s after run: %v", tailored.ID, err)
 	}
 
 	// No notification here: cmd/auto-apply's preview pass notifies once the answer preview is ready.
@@ -254,7 +254,7 @@ func (h *assistantHandlers) recordTailoringFailure(c *fiber.Ctx, queueID int64, 
 			// report (see MarkAutoApplyTailorFailed).
 			return
 		}
-		log.Printf("auto-apply: recording the tailoring failure for queue entry %d: %v", queueID, err)
+		applog.Printf("auto-apply: recording the tailoring failure for queue entry %d: %v", queueID, err)
 		return
 	}
 
@@ -267,7 +267,7 @@ func (h *assistantHandlers) recordTailoringFailure(c *fiber.Ctx, queueID int64, 
 		PublicSlug: pgconv.TextValid(row.PublicSlug),
 	}); err != nil {
 		// Best-effort, the same convention every other RecordNotification call follows.
-		log.Printf("auto-apply: notifying the tailoring failure for queue entry %d: %v", queueID, err)
+		applog.Printf("auto-apply: notifying the tailoring failure for queue entry %d: %v", queueID, err)
 	}
 }
 

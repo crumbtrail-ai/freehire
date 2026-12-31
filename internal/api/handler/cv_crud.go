@@ -2,13 +2,13 @@ package handler
 
 import (
 	"context"
-	"log"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/candidate/cv"
 	"github.com/strelov1/freehire/internal/candidate/cvedit"
 	"github.com/strelov1/freehire/internal/identity/auth"
+	"github.com/strelov1/freehire/internal/platform/applog"
 	"github.com/strelov1/freehire/internal/platform/json"
 )
 
@@ -101,7 +101,7 @@ func (h *cvHandlers) GetCV(ctx context.Context, params apigen.GetCVParams) (*api
 	if !viaKey && rec.IsTailored {
 		healed, herr := h.healRecordHeader(ctx, userID, rec)
 		if herr != nil {
-			log.Printf("cv: healing tailored header %s: %v", id, herr)
+			applog.Printf("cv: healing tailored header %s: %v", id, herr)
 		} else {
 			rec = healed
 		}

@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"errors"
-	"log"
 	"strings"
 	"time"
 
@@ -13,6 +12,7 @@ import (
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/engage/bookinglink"
 	"github.com/strelov1/freehire/internal/engage/slots"
+	"github.com/strelov1/freehire/internal/platform/applog"
 )
 
 // bookingLinkHandlers serves the candidate's booking link: turning it on (the owner, by
@@ -120,7 +120,7 @@ func (h *bookingLinkHandlers) CancelBookingLinkBooking(ctx context.Context, req 
 	}
 	if err := h.notices.RecruiterCancelled(ctx, c); err != nil {
 		// The cancellation stands; the candidate still sees it on their interviews page.
-		log.Printf("booking link: recording cancellation of booking %d: %v", c.ID, err)
+		applog.Printf("booking link: recording cancellation of booking %d: %v", c.ID, err)
 	}
 	return &apigen.CancelBookingLinkBookingOK{Data: bookingOut(c)}, nil
 }
