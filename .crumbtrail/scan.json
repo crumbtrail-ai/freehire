@@ -1,6 +1,11 @@
 {
   "version": 1,
   "dockerfile": "Dockerfile.crumbtrail",
-  "files": ["S3_ENDPOINT"],
-  "freshSecrets": ["JWT_SECRET"]
+  "files": [
+    "S3_ENDPOINT"
+  ],
+  "freshSecrets": [
+    "JWT_SECRET"
+  ],
+  "migrate": "/app/migrate"
 }
