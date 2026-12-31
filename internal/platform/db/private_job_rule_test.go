@@ -90,6 +90,7 @@ var privatePredicateExemptions = map[string]string{
 	"MarkFuzzyDuplicatesForCompany":   "writes duplicate_of_fuzzy for one company's candidates",
 	"DuplicateClosureGeoAll":          "unions a closure's geography into its owner's facets — country/region/city codes, no posting",
 	"DuplicateClosureGeoFor":          "the same union, for named owners",
+	"FindOpenJobByURL":                "answers with a slug for a URL the caller supplied",
 }
 
 // TestEveryOpenCatalogueReadExcludesPrivateJobs pins a rule that only a comment would
