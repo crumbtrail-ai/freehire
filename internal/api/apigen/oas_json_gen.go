@@ -501,15 +501,15 @@ func (s *AccountOauthGrant) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("expires_at")
-		s.ExpiresAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ExpiresAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("last_used_at")
-		s.LastUsedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastUsedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -557,7 +557,7 @@ func (s *AccountOauthGrant) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -567,7 +567,7 @@ func (s *AccountOauthGrant) Decode(d *jx.Decoder) error {
 		case "expires_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.ExpiresAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ExpiresAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -577,7 +577,7 @@ func (s *AccountOauthGrant) Decode(d *jx.Decoder) error {
 		case "last_used_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				if err := s.LastUsedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastUsedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -831,7 +831,7 @@ func (s *AccountUsername) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("updated_at")
-		s.UpdatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.UpdatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -862,7 +862,7 @@ func (s *AccountUsername) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.UpdatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.UpdatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2422,15 +2422,15 @@ func (s *ApiKey) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("last_used_at")
-		s.LastUsedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastUsedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("expires_at")
-		s.ExpiresAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ExpiresAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -2504,7 +2504,7 @@ func (s *ApiKey) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2514,7 +2514,7 @@ func (s *ApiKey) Decode(d *jx.Decoder) error {
 		case "last_used_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.LastUsedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastUsedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2524,7 +2524,7 @@ func (s *ApiKey) Decode(d *jx.Decoder) error {
 		case "expires_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.ExpiresAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ExpiresAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2605,7 +2605,7 @@ func (s *ApiKeyCreate) encodeFields(e *jx.Encoder) {
 	{
 		if s.ExpiresAt.Set {
 			e.FieldStart("expires_at")
-			s.ExpiresAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.ExpiresAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -2643,7 +2643,7 @@ func (s *ApiKeyCreate) Decode(d *jx.Decoder) error {
 		case "expires_at":
 			if err := func() error {
 				s.ExpiresAt.Reset()
-				if err := s.ExpiresAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ExpiresAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2711,15 +2711,15 @@ func (s *ApiKeyCreated) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("last_used_at")
-		s.LastUsedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastUsedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("expires_at")
-		s.ExpiresAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ExpiresAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("token")
@@ -2798,7 +2798,7 @@ func (s *ApiKeyCreated) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2808,7 +2808,7 @@ func (s *ApiKeyCreated) Decode(d *jx.Decoder) error {
 		case "last_used_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.LastUsedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastUsedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2818,7 +2818,7 @@ func (s *ApiKeyCreated) Decode(d *jx.Decoder) error {
 		case "expires_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.ExpiresAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ExpiresAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -2909,7 +2909,7 @@ func (s *ApiKeyPlan) encodeFields(e *jx.Encoder) {
 	{
 		if s.Until.Set {
 			e.FieldStart("until")
-			s.Until.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.Until.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -2941,7 +2941,7 @@ func (s *ApiKeyPlan) Decode(d *jx.Decoder) error {
 		case "until":
 			if err := func() error {
 				s.Until.Reset()
-				if err := s.Until.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.Until.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -3191,19 +3191,19 @@ func (s *AppliedInteraction) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("viewed_at")
-		s.ViewedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ViewedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("saved_at")
-		s.SavedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.SavedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("applied_at")
-		s.AppliedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.AppliedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("dismissed_at")
-		s.DismissedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.DismissedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("stage")
@@ -3256,7 +3256,7 @@ func (s *AppliedInteraction) Decode(d *jx.Decoder) error {
 		case "viewed_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.ViewedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ViewedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -3266,7 +3266,7 @@ func (s *AppliedInteraction) Decode(d *jx.Decoder) error {
 		case "saved_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.SavedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.SavedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -3276,7 +3276,7 @@ func (s *AppliedInteraction) Decode(d *jx.Decoder) error {
 		case "applied_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.AppliedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.AppliedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -3286,7 +3286,7 @@ func (s *AppliedInteraction) Decode(d *jx.Decoder) error {
 		case "dismissed_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				if err := s.DismissedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.DismissedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -5658,7 +5658,7 @@ func (s *AuthUser) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("timezone")
@@ -5670,7 +5670,7 @@ func (s *AuthUser) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("onboarding_completed_at")
-		s.OnboardingCompletedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.OnboardingCompletedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("tier")
@@ -5786,7 +5786,7 @@ func (s *AuthUser) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -5818,7 +5818,7 @@ func (s *AuthUser) Decode(d *jx.Decoder) error {
 		case "onboarding_completed_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				if err := s.OnboardingCompletedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.OnboardingCompletedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -6323,7 +6323,7 @@ func (s *AutoApplyListItem) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("last_activity_at")
-		json.EncodeTimeFormat(e, s.LastActivityAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.LastActivityAt)
 	}
 }
 
@@ -6393,7 +6393,7 @@ func (s *AutoApplyListItem) Decode(d *jx.Decoder) error {
 		case "last_activity_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.LastActivityAt = v
 				if err != nil {
 					return err
@@ -8462,7 +8462,7 @@ func (s *BankedAnswer) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 }
 
@@ -8547,7 +8547,7 @@ func (s *BankedAnswer) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -8960,7 +8960,7 @@ func (s *BillingInvoice) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("date")
-		json.EncodeTimeFormat(e, s.Date, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.Date)
 	}
 	{
 		e.FieldStart("amount_cents")
@@ -9015,7 +9015,7 @@ func (s *BillingInvoice) Decode(d *jx.Decoder) error {
 		case "date":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.Date = v
 				if err != nil {
 					return err
@@ -9154,13 +9154,13 @@ func (s *BillingOverview) encodeFields(e *jx.Encoder) {
 	{
 		if s.RenewsAt.Set {
 			e.FieldStart("renews_at")
-			s.RenewsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.RenewsAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
 		if s.EndsAt.Set {
 			e.FieldStart("ends_at")
-			s.EndsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.EndsAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -9250,7 +9250,7 @@ func (s *BillingOverview) Decode(d *jx.Decoder) error {
 		case "renews_at":
 			if err := func() error {
 				s.RenewsAt.Reset()
-				if err := s.RenewsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.RenewsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -9260,7 +9260,7 @@ func (s *BillingOverview) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			if err := func() error {
 				s.EndsAt.Reset()
-				if err := s.EndsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.EndsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -9366,7 +9366,7 @@ func (s *BillingPaymentAttempt) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("date")
-		json.EncodeTimeFormat(e, s.Date, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.Date)
 	}
 	{
 		e.FieldStart("amount_cents")
@@ -9454,7 +9454,7 @@ func (s *BillingPaymentAttempt) Decode(d *jx.Decoder) error {
 		case "date":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.Date = v
 				if err != nil {
 					return err
@@ -10139,11 +10139,11 @@ func (s *BookingLinkBooking) Encode(e *jx.Encoder) {
 func (s *BookingLinkBooking) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("ends_at")
-		json.EncodeTimeFormat(e, s.EndsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.EndsAt)
 	}
 }
 
@@ -10164,7 +10164,7 @@ func (s *BookingLinkBooking) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -10176,7 +10176,7 @@ func (s *BookingLinkBooking) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.EndsAt = v
 				if err != nil {
 					return err
@@ -12139,11 +12139,11 @@ func (s *BuddyMock) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("ends_at")
-		json.EncodeTimeFormat(e, s.EndsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.EndsAt)
 	}
 	{
 		e.FieldStart("topic")
@@ -12234,7 +12234,7 @@ func (s *BuddyMock) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -12246,7 +12246,7 @@ func (s *BuddyMock) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.EndsAt = v
 				if err != nil {
 					return err
@@ -12504,7 +12504,7 @@ func (s *BuddyMockBook) encodeFields(e *jx.Encoder) {
 	{
 		if s.StartsAt.Set {
 			e.FieldStart("starts_at")
-			s.StartsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.StartsAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -12538,7 +12538,7 @@ func (s *BuddyMockBook) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			if err := func() error {
 				s.StartsAt.Reset()
-				if err := s.StartsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.StartsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -13359,7 +13359,7 @@ func (s *BuddyMockNextSlot) Encode(e *jx.Encoder) {
 func (s *BuddyMockNextSlot) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("local_start")
@@ -13389,7 +13389,7 @@ func (s *BuddyMockNextSlot) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -14660,11 +14660,11 @@ func (s *BuddyMockSlot) Encode(e *jx.Encoder) {
 func (s *BuddyMockSlot) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("ends_at")
-		json.EncodeTimeFormat(e, s.EndsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.EndsAt)
 	}
 	{
 		e.FieldStart("local_start")
@@ -14700,7 +14700,7 @@ func (s *BuddyMockSlot) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -14712,7 +14712,7 @@ func (s *BuddyMockSlot) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.EndsAt = v
 				if err != nil {
 					return err
@@ -17704,7 +17704,7 @@ func (s *CatalogueSnapshot) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("generated_at")
-		json.EncodeTimeFormat(e, s.GeneratedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.GeneratedAt)
 	}
 	{
 		e.FieldStart("download_url")
@@ -17712,7 +17712,7 @@ func (s *CatalogueSnapshot) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("url_expires_at")
-		json.EncodeTimeFormat(e, s.URLExpiresAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.URLExpiresAt)
 	}
 }
 
@@ -17799,7 +17799,7 @@ func (s *CatalogueSnapshot) Decode(d *jx.Decoder) error {
 		case "generated_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.GeneratedAt = v
 				if err != nil {
 					return err
@@ -17823,7 +17823,7 @@ func (s *CatalogueSnapshot) Decode(d *jx.Decoder) error {
 		case "url_expires_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.URLExpiresAt = v
 				if err != nil {
 					return err
@@ -18019,11 +18019,11 @@ func (s *ChangeWebhook) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("last_success_at")
-		s.LastSuccessAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastSuccessAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("consecutive_failures")
@@ -18035,7 +18035,7 @@ func (s *ChangeWebhook) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("disabled_at")
-		s.DisabledAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.DisabledAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("disabled_reason")
@@ -18130,7 +18130,7 @@ func (s *ChangeWebhook) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -18142,7 +18142,7 @@ func (s *ChangeWebhook) Decode(d *jx.Decoder) error {
 		case "last_success_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.LastSuccessAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastSuccessAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -18176,7 +18176,7 @@ func (s *ChangeWebhook) Decode(d *jx.Decoder) error {
 		case "disabled_at":
 			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
-				if err := s.DisabledAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.DisabledAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -18441,11 +18441,11 @@ func (s *ChangeWebhookCreated) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("last_success_at")
-		s.LastSuccessAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastSuccessAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("consecutive_failures")
@@ -18457,7 +18457,7 @@ func (s *ChangeWebhookCreated) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("disabled_at")
-		s.DisabledAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.DisabledAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("disabled_reason")
@@ -18557,7 +18557,7 @@ func (s *ChangeWebhookCreated) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -18569,7 +18569,7 @@ func (s *ChangeWebhookCreated) Decode(d *jx.Decoder) error {
 		case "last_success_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.LastSuccessAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastSuccessAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -18603,7 +18603,7 @@ func (s *ChangeWebhookCreated) Decode(d *jx.Decoder) error {
 		case "disabled_at":
 			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
-				if err := s.DisabledAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.DisabledAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -20461,11 +20461,11 @@ func (s *CompanyFeedback) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 	{
 		if s.Company.Set {
@@ -20558,7 +20558,7 @@ func (s *CompanyFeedback) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -20570,7 +20570,7 @@ func (s *CompanyFeedback) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -21069,7 +21069,7 @@ func (s *CompanyInsight) encodeFields(e *jx.Encoder) {
 	{
 		if s.HiringStartedAt.Set {
 			e.FieldStart("hiring_started_at")
-			s.HiringStartedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.HiringStartedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -21155,7 +21155,7 @@ func (s *CompanyInsight) Decode(d *jx.Decoder) error {
 		case "hiring_started_at":
 			if err := func() error {
 				s.HiringStartedAt.Reset()
-				if err := s.HiringStartedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.HiringStartedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -21719,7 +21719,7 @@ func (s *CompanyRelationProposal) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -21817,7 +21817,7 @@ func (s *CompanyRelationProposal) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -22705,7 +22705,7 @@ func (s *Contribution) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -22801,7 +22801,7 @@ func (s *Contribution) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -22941,11 +22941,11 @@ func (s *Conversation) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("last_message_at")
-		s.LastMessageAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastMessageAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -23025,7 +23025,7 @@ func (s *Conversation) Decode(d *jx.Decoder) error {
 		case "last_message_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.LastMessageAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastMessageAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -23035,7 +23035,7 @@ func (s *Conversation) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -23325,7 +23325,7 @@ func (s *ConversationMessage) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -23384,7 +23384,7 @@ func (s *ConversationMessage) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -23543,11 +23543,11 @@ func (s *ConversationReport) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("resolved_at")
-		s.ResolvedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ResolvedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("reporter")
@@ -23648,7 +23648,7 @@ func (s *ConversationReport) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -23660,7 +23660,7 @@ func (s *ConversationReport) Decode(d *jx.Decoder) error {
 		case "resolved_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.ResolvedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ResolvedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -23823,7 +23823,7 @@ func (s *ConversationReportMessage) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -23869,7 +23869,7 @@ func (s *ConversationReportMessage) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -27073,11 +27073,11 @@ func (s *CvBase) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 	{
 		e.FieldStart("is_default")
@@ -27147,7 +27147,7 @@ func (s *CvBase) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -27159,7 +27159,7 @@ func (s *CvBase) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -27812,11 +27812,11 @@ func (s *CvMeta) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 }
 
@@ -27876,7 +27876,7 @@ func (s *CvMeta) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -27888,7 +27888,7 @@ func (s *CvMeta) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -28108,11 +28108,11 @@ func (s *CvRecord) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 	{
 		e.FieldStart("agent_session_id")
@@ -28196,7 +28196,7 @@ func (s *CvRecord) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -28208,7 +28208,7 @@ func (s *CvRecord) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -28896,11 +28896,11 @@ func (s *CvTailored) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 	{
 		e.FieldStart("job_slug")
@@ -28980,7 +28980,7 @@ func (s *CvTailored) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -28992,7 +28992,7 @@ func (s *CvTailored) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -29207,7 +29207,7 @@ func (s *CvTracerLink) encodeFields(e *jx.Encoder) {
 	{
 		if s.LastClickAt.Set {
 			e.FieldStart("last_click_at")
-			s.LastClickAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.LastClickAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -29304,7 +29304,7 @@ func (s *CvTracerLink) Decode(d *jx.Decoder) error {
 		case "last_click_at":
 			if err := func() error {
 				s.LastClickAt.Reset()
-				if err := s.LastClickAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastClickAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -32847,11 +32847,11 @@ func (s *EmbeddingProgress) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("snapshot_at")
-		s.SnapshotAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.SnapshotAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("measured_at")
-		s.MeasuredAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.MeasuredAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -32938,7 +32938,7 @@ func (s *EmbeddingProgress) Decode(d *jx.Decoder) error {
 		case "snapshot_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.SnapshotAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.SnapshotAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -32948,7 +32948,7 @@ func (s *EmbeddingProgress) Decode(d *jx.Decoder) error {
 		case "measured_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				if err := s.MeasuredAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.MeasuredAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -33043,7 +33043,7 @@ func (s *EmployerAccount) encodeFields(e *jx.Encoder) {
 	{
 		if s.VerifiedAt.Set {
 			e.FieldStart("verified_at")
-			s.VerifiedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.VerifiedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -33062,7 +33062,7 @@ func (s *EmployerAccount) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -33149,7 +33149,7 @@ func (s *EmployerAccount) Decode(d *jx.Decoder) error {
 		case "verified_at":
 			if err := func() error {
 				s.VerifiedAt.Reset()
-				if err := s.VerifiedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.VerifiedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -33193,7 +33193,7 @@ func (s *EmployerAccount) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -33350,7 +33350,7 @@ func (s *EmployerActivity) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("occurred_at")
-		json.EncodeTimeFormat(e, s.OccurredAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.OccurredAt)
 	}
 }
 
@@ -33451,7 +33451,7 @@ func (s *EmployerActivity) Decode(d *jx.Decoder) error {
 		case "occurred_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.OccurredAt = v
 				if err != nil {
 					return err
@@ -33568,13 +33568,13 @@ func (s *EmployerApplication) encodeFields(e *jx.Encoder) {
 	{
 		if s.StageChangedAt.Set {
 			e.FieldStart("stage_changed_at")
-			s.StageChangedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.StageChangedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
 		if s.ViewedAt.Set {
 			e.FieldStart("viewed_at")
-			s.ViewedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.ViewedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -33591,7 +33591,7 @@ func (s *EmployerApplication) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("sent_at")
-		json.EncodeTimeFormat(e, s.SentAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.SentAt)
 	}
 }
 
@@ -33736,7 +33736,7 @@ func (s *EmployerApplication) Decode(d *jx.Decoder) error {
 		case "stage_changed_at":
 			if err := func() error {
 				s.StageChangedAt.Reset()
-				if err := s.StageChangedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.StageChangedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -33746,7 +33746,7 @@ func (s *EmployerApplication) Decode(d *jx.Decoder) error {
 		case "viewed_at":
 			if err := func() error {
 				s.ViewedAt.Reset()
-				if err := s.ViewedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ViewedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -33776,7 +33776,7 @@ func (s *EmployerApplication) Decode(d *jx.Decoder) error {
 		case "sent_at":
 			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.SentAt = v
 				if err != nil {
 					return err
@@ -34152,7 +34152,7 @@ func (s *EmployerApplicationMessage) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		if s.RequestKey.Set {
@@ -34216,7 +34216,7 @@ func (s *EmployerApplicationMessage) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -35674,7 +35674,7 @@ func (s *EmployerCompany) encodeFields(e *jx.Encoder) {
 	{
 		if s.VerifiedAt.Set {
 			e.FieldStart("verified_at")
-			s.VerifiedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.VerifiedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -35693,7 +35693,7 @@ func (s *EmployerCompany) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		if s.Tagline.Set {
@@ -35840,7 +35840,7 @@ func (s *EmployerCompany) Decode(d *jx.Decoder) error {
 		case "verified_at":
 			if err := func() error {
 				s.VerifiedAt.Reset()
-				if err := s.VerifiedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.VerifiedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -35884,7 +35884,7 @@ func (s *EmployerCompany) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -36754,7 +36754,7 @@ func (s *EmployerPendingClaim) encodeFields(e *jx.Encoder) {
 	{
 		if s.VerifiedAt.Set {
 			e.FieldStart("verified_at")
-			s.VerifiedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.VerifiedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -36773,7 +36773,7 @@ func (s *EmployerPendingClaim) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("website")
@@ -36870,7 +36870,7 @@ func (s *EmployerPendingClaim) Decode(d *jx.Decoder) error {
 		case "verified_at":
 			if err := func() error {
 				s.VerifiedAt.Reset()
-				if err := s.VerifiedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.VerifiedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -36914,7 +36914,7 @@ func (s *EmployerPendingClaim) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -37473,11 +37473,11 @@ func (s *EmployerTeamInvitation) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("expires_at")
-		json.EncodeTimeFormat(e, s.ExpiresAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ExpiresAt)
 	}
 }
 
@@ -37524,7 +37524,7 @@ func (s *EmployerTeamInvitation) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -37536,7 +37536,7 @@ func (s *EmployerTeamInvitation) Decode(d *jx.Decoder) error {
 		case "expires_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ExpiresAt = v
 				if err != nil {
 					return err
@@ -37813,7 +37813,7 @@ func (s *EmployerTeamMember) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("joined_at")
-		json.EncodeTimeFormat(e, s.JoinedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.JoinedAt)
 	}
 	{
 		e.FieldStart("holder")
@@ -37871,7 +37871,7 @@ func (s *EmployerTeamMember) Decode(d *jx.Decoder) error {
 		case "joined_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.JoinedAt = v
 				if err != nil {
 					return err
@@ -38209,7 +38209,7 @@ func (s *EmployerVacancyCreate) encodeFields(e *jx.Encoder) {
 	{
 		if s.PostedAt.Set {
 			e.FieldStart("posted_at")
-			s.PostedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.PostedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -38395,7 +38395,7 @@ func (s *EmployerVacancyCreate) Decode(d *jx.Decoder) error {
 		case "posted_at":
 			if err := func() error {
 				s.PostedAt.Reset()
-				if err := s.PostedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.PostedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -38601,7 +38601,7 @@ func (s *EmployerVacancyPatch) encodeFields(e *jx.Encoder) {
 	{
 		if s.PostedAt.Set {
 			e.FieldStart("posted_at")
-			s.PostedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.PostedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -38687,7 +38687,7 @@ func (s *EmployerVacancyPatch) Decode(d *jx.Decoder) error {
 		case "posted_at":
 			if err := func() error {
 				s.PostedAt.Reset()
-				if err := s.PostedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.PostedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -40995,7 +40995,7 @@ func (s *FitAnalysedJob) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("analysed_at")
-		json.EncodeTimeFormat(e, s.AnalysedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.AnalysedAt)
 	}
 	{
 		e.FieldStart("stale")
@@ -41098,7 +41098,7 @@ func (s *FitAnalysedJob) Decode(d *jx.Decoder) error {
 		case "analysed_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.AnalysedAt = v
 				if err != nil {
 					return err
@@ -47968,7 +47968,7 @@ func (s *GhostReport) encodeFields(e *jx.Encoder) {
 	{
 		if s.CreatedAt.Set {
 			e.FieldStart("created_at")
-			s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.CreatedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -48015,7 +48015,7 @@ func (s *GhostReport) Decode(d *jx.Decoder) error {
 		case "created_at":
 			if err := func() error {
 				s.CreatedAt.Reset()
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -49381,15 +49381,15 @@ func (s *InboxApplicationDetail) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("viewed_at")
-		s.ViewedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ViewedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("saved_at")
-		s.SavedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.SavedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("applied_at")
-		s.AppliedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.AppliedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		if s.Stage.Set {
@@ -49405,7 +49405,7 @@ func (s *InboxApplicationDetail) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("followed_up_at")
-		s.FollowedUpAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.FollowedUpAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("emails")
@@ -49498,7 +49498,7 @@ func (s *InboxApplicationDetail) Decode(d *jx.Decoder) error {
 		case "viewed_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.ViewedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ViewedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -49508,7 +49508,7 @@ func (s *InboxApplicationDetail) Decode(d *jx.Decoder) error {
 		case "saved_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.SavedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.SavedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -49518,7 +49518,7 @@ func (s *InboxApplicationDetail) Decode(d *jx.Decoder) error {
 		case "applied_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.AppliedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.AppliedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -49548,7 +49548,7 @@ func (s *InboxApplicationDetail) Decode(d *jx.Decoder) error {
 		case "followed_up_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.FollowedUpAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.FollowedUpAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -49767,7 +49767,7 @@ func (s *InboxApplicationEmail) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("received_at")
-		json.EncodeTimeFormat(e, s.ReceivedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ReceivedAt)
 	}
 	{
 		e.FieldStart("read")
@@ -49912,7 +49912,7 @@ func (s *InboxApplicationEmail) Decode(d *jx.Decoder) error {
 		case "received_at":
 			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ReceivedAt = v
 				if err != nil {
 					return err
@@ -50057,7 +50057,7 @@ func (s *InboxEmail) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("received_at")
-		json.EncodeTimeFormat(e, s.ReceivedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ReceivedAt)
 	}
 	{
 		e.FieldStart("read")
@@ -50272,7 +50272,7 @@ func (s *InboxEmail) Decode(d *jx.Decoder) error {
 		case "received_at":
 			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ReceivedAt = v
 				if err != nil {
 					return err
@@ -50752,7 +50752,7 @@ func (s *InboxMessage) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("received_at")
-		json.EncodeTimeFormat(e, s.ReceivedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ReceivedAt)
 	}
 	{
 		e.FieldStart("read")
@@ -50965,7 +50965,7 @@ func (s *InboxMessage) Decode(d *jx.Decoder) error {
 		case "received_at":
 			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ReceivedAt = v
 				if err != nil {
 					return err
@@ -51840,19 +51840,19 @@ func (s *Interaction) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("viewed_at")
-		s.ViewedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ViewedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("saved_at")
-		s.SavedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.SavedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("applied_at")
-		s.AppliedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.AppliedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("dismissed_at")
-		s.DismissedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.DismissedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("stage")
@@ -51898,7 +51898,7 @@ func (s *Interaction) Decode(d *jx.Decoder) error {
 		case "viewed_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				if err := s.ViewedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ViewedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -51908,7 +51908,7 @@ func (s *Interaction) Decode(d *jx.Decoder) error {
 		case "saved_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.SavedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.SavedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -51918,7 +51918,7 @@ func (s *Interaction) Decode(d *jx.Decoder) error {
 		case "applied_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.AppliedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.AppliedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -51928,7 +51928,7 @@ func (s *Interaction) Decode(d *jx.Decoder) error {
 		case "dismissed_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				if err := s.DismissedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.DismissedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -52927,7 +52927,7 @@ func (s *JobChange) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("at")
-		json.EncodeTimeFormat(e, s.At, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.At)
 	}
 	{
 		if s.ClosedReason.Set {
@@ -52991,7 +52991,7 @@ func (s *JobChange) Decode(d *jx.Decoder) error {
 		case "at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.At = v
 				if err != nil {
 					return err
@@ -53132,7 +53132,7 @@ func (s *JobChangesMeta) encodeFields(e *jx.Encoder) {
 	{
 		if s.AvailableSince.Set {
 			e.FieldStart("available_since")
-			s.AvailableSince.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.AvailableSince.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -53192,7 +53192,7 @@ func (s *JobChangesMeta) Decode(d *jx.Decoder) error {
 		case "available_since":
 			if err := func() error {
 				s.AvailableSince.Reset()
-				if err := s.AvailableSince.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.AvailableSince.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -53633,7 +53633,7 @@ func (s *JobCopy) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("posted_at")
-		s.PostedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.PostedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -53692,7 +53692,7 @@ func (s *JobCopy) Decode(d *jx.Decoder) error {
 		case "posted_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.PostedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.PostedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -53809,7 +53809,7 @@ func (s *JobCreate) encodeFields(e *jx.Encoder) {
 	{
 		if s.PostedAt.Set {
 			e.FieldStart("posted_at")
-			s.PostedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.PostedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -53988,7 +53988,7 @@ func (s *JobCreate) Decode(d *jx.Decoder) error {
 		case "posted_at":
 			if err := func() error {
 				s.PostedAt.Reset()
-				if err := s.PostedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.PostedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -54995,12 +54995,12 @@ func (s *JobReport) encodeFields(e *jx.Encoder) {
 	{
 		if s.ReviewedAt.Set {
 			e.FieldStart("reviewed_at")
-			s.ReviewedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.ReviewedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		if s.ReporterEmail.Set {
@@ -55119,7 +55119,7 @@ func (s *JobReport) Decode(d *jx.Decoder) error {
 		case "reviewed_at":
 			if err := func() error {
 				s.ReviewedAt.Reset()
-				if err := s.ReviewedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ReviewedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -55129,7 +55129,7 @@ func (s *JobReport) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -55778,7 +55778,7 @@ func (s *JobUpdate) encodeFields(e *jx.Encoder) {
 	{
 		if s.PostedAt.Set {
 			e.FieldStart("posted_at")
-			s.PostedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.PostedAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 }
@@ -55853,7 +55853,7 @@ func (s *JobUpdate) Decode(d *jx.Decoder) error {
 		case "posted_at":
 			if err := func() error {
 				s.PostedAt.Reset()
-				if err := s.PostedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.PostedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -61359,7 +61359,7 @@ func (s *MailRecalledEmail) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("received_at")
-		json.EncodeTimeFormat(e, s.ReceivedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ReceivedAt)
 	}
 	{
 		e.FieldStart("invitation")
@@ -61447,7 +61447,7 @@ func (s *MailRecalledEmail) Decode(d *jx.Decoder) error {
 		case "received_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ReceivedAt = v
 				if err != nil {
 					return err
@@ -62744,11 +62744,11 @@ func (s *MentorshipBooking) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("ends_at")
-		json.EncodeTimeFormat(e, s.EndsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.EndsAt)
 	}
 	{
 		e.FieldStart("status")
@@ -62835,7 +62835,7 @@ func (s *MentorshipBooking) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -62847,7 +62847,7 @@ func (s *MentorshipBooking) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.EndsAt = v
 				if err != nil {
 					return err
@@ -63134,11 +63134,11 @@ func (s *MentorshipCalendarInterval) Encode(e *jx.Encoder) {
 func (s *MentorshipCalendarInterval) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("ends_at")
-		json.EncodeTimeFormat(e, s.EndsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.EndsAt)
 	}
 	{
 		e.FieldStart("status")
@@ -63164,7 +63164,7 @@ func (s *MentorshipCalendarInterval) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -63176,7 +63176,7 @@ func (s *MentorshipCalendarInterval) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.EndsAt = v
 				if err != nil {
 					return err
@@ -64312,7 +64312,7 @@ func (s *MentorshipModeratedMentor) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -64552,7 +64552,7 @@ func (s *MentorshipModeratedMentor) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[2] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -64704,7 +64704,7 @@ func (s *MentorshipOwnMentor) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		if s.MeetingURL.Set {
@@ -64971,7 +64971,7 @@ func (s *MentorshipOwnMentor) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[2] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -65244,7 +65244,7 @@ func (s *MentorshipPendingMentor) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("id")
@@ -65494,7 +65494,7 @@ func (s *MentorshipPendingMentor) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[2] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -66946,7 +66946,7 @@ func (s *ModeratedUser) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("banned_at")
-		s.BannedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.BannedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("ban_reason")
@@ -67034,7 +67034,7 @@ func (s *ModeratedUser) Decode(d *jx.Decoder) error {
 		case "banned_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.BannedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.BannedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -67583,14 +67583,14 @@ func (o *NilDateTime) Decode(d *jx.Decoder, format func(*jx.Decoder) (time.Time,
 // MarshalJSON implements stdjson.Marshaler.
 func (s NilDateTime) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
-	s.Encode(&e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+	s.Encode(&e, json.EncodeDateTime)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *NilDateTime) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00"))
+	return s.Decode(d, json.DecodeDateTime)
 }
 
 // Encode encodes DerivedLocation as json.
@@ -68214,11 +68214,11 @@ func (s *Notification) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("read_at")
-		s.ReadAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ReadAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -68318,7 +68318,7 @@ func (s *Notification) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -68328,7 +68328,7 @@ func (s *Notification) Decode(d *jx.Decoder) error {
 		case "read_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				if err := s.ReadAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ReadAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -70367,14 +70367,14 @@ func (o *OptDateTime) Decode(d *jx.Decoder, format func(*jx.Decoder) (time.Time,
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptDateTime) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
-	s.Encode(&e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+	s.Encode(&e, json.EncodeDateTime)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDateTime) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00"))
+	return s.Decode(d, json.DecodeDateTime)
 }
 
 // Encode encodes DirectApplyRequestAnswers as json.
@@ -70804,14 +70804,14 @@ func (o *OptNilDateTime) Decode(d *jx.Decoder, format func(*jx.Decoder) (time.Ti
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilDateTime) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
-	s.Encode(&e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+	s.Encode(&e, json.EncodeDateTime)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptNilDateTime) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00"))
+	return s.Decode(d, json.DecodeDateTime)
 }
 
 // Encode encodes []EmployerQuestion as json.
@@ -71783,7 +71783,7 @@ func (s *PendingCompanyRelation) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("status")
@@ -71923,7 +71923,7 @@ func (s *PendingCompanyRelation) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -72185,7 +72185,7 @@ func (s *PlanAllowance) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("resets_at")
-		json.EncodeTimeFormat(e, s.ResetsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ResetsAt)
 	}
 }
 
@@ -72268,7 +72268,7 @@ func (s *PlanAllowance) Decode(d *jx.Decoder) error {
 		case "resets_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ResetsAt = v
 				if err != nil {
 					return err
@@ -72507,7 +72507,7 @@ func (s *PlanHistoryEntry) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -72590,7 +72590,7 @@ func (s *PlanHistoryEntry) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -72977,12 +72977,12 @@ func (s *PlanStanding) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("resets_at")
-		json.EncodeTimeFormat(e, s.ResetsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ResetsAt)
 	}
 	{
 		if s.ProUntil.Set {
 			e.FieldStart("pro_until")
-			s.ProUntil.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.ProUntil.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -73031,7 +73031,7 @@ func (s *PlanStanding) Decode(d *jx.Decoder) error {
 		case "resets_at":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ResetsAt = v
 				if err != nil {
 					return err
@@ -73043,7 +73043,7 @@ func (s *PlanStanding) Decode(d *jx.Decoder) error {
 		case "pro_until":
 			if err := func() error {
 				s.ProUntil.Reset()
-				if err := s.ProUntil.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ProUntil.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -75062,11 +75062,11 @@ func (s *Profile) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("updated_at")
-		s.UpdatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.UpdatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -75292,7 +75292,7 @@ func (s *Profile) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -75302,7 +75302,7 @@ func (s *Profile) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
-				if err := s.UpdatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.UpdatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -76376,11 +76376,11 @@ func (s *PushToken) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("last_seen_at")
-		s.LastSeenAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastSeenAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -76427,7 +76427,7 @@ func (s *PushToken) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -76437,7 +76437,7 @@ func (s *PushToken) Decode(d *jx.Decoder) error {
 		case "last_seen_at":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				if err := s.LastSeenAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastSeenAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -77418,7 +77418,7 @@ func (s *RecentThread) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("subject_title")
@@ -77548,7 +77548,7 @@ func (s *RecentThread) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -78624,7 +78624,7 @@ func (s *ReferralIncomingRequest) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -78760,7 +78760,7 @@ func (s *ReferralIncomingRequest) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -78855,11 +78855,11 @@ func (s *ReferralOffer) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("decided_at")
-		s.DecidedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.DecidedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -78943,7 +78943,7 @@ func (s *ReferralOffer) Decode(d *jx.Decoder) error {
 		case "decided_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.DecidedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.DecidedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -78953,7 +78953,7 @@ func (s *ReferralOffer) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -79401,7 +79401,7 @@ func (s *ReferralSeekerRequest) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -79504,7 +79504,7 @@ func (s *ReferralSeekerRequest) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -80844,11 +80844,11 @@ func (s *ReportedCompanyFeedback) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 	{
 		if s.Company.Set {
@@ -80960,7 +80960,7 @@ func (s *ReportedCompanyFeedback) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -80972,7 +80972,7 @@ func (s *ReportedCompanyFeedback) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -86360,11 +86360,11 @@ func (s *SavedSearch) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("updated_at")
-		s.UpdatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.UpdatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -86437,7 +86437,7 @@ func (s *SavedSearch) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -86447,7 +86447,7 @@ func (s *SavedSearch) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.UpdatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.UpdatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -86827,12 +86827,12 @@ func (s *ScheduledInterview) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		if s.EndsAt.Set {
 			e.FieldStart("ends_at")
-			s.EndsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+			s.EndsAt.Encode(e, json.EncodeDateTime)
 		}
 	}
 	{
@@ -86925,7 +86925,7 @@ func (s *ScheduledInterview) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -86937,7 +86937,7 @@ func (s *ScheduledInterview) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			if err := func() error {
 				s.EndsAt.Reset()
-				if err := s.EndsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.EndsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -90676,7 +90676,7 @@ func (s *SponsoredCampaign) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -90835,7 +90835,7 @@ func (s *SponsoredCampaign) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -91648,7 +91648,7 @@ func (s *SponsoredReviewItem) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -91783,7 +91783,7 @@ func (s *SponsoredReviewItem) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -93841,7 +93841,7 @@ func (s *Subscription) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		s.CreatedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CreatedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -93924,7 +93924,7 @@ func (s *Subscription) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.CreatedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -96149,7 +96149,7 @@ func (s *TalentMember) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("updated_at")
-		json.EncodeTimeFormat(e, s.UpdatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.UpdatedAt)
 	}
 	{
 		e.FieldStart("has_photo")
@@ -96262,7 +96262,7 @@ func (s *TalentMember) Decode(d *jx.Decoder) error {
 		case "updated_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.UpdatedAt = v
 				if err != nil {
 					return err
@@ -96797,11 +96797,11 @@ func (s *TechEvent) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("starts_at")
-		json.EncodeTimeFormat(e, s.StartsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.StartsAt)
 	}
 	{
 		e.FieldStart("ends_at")
-		s.EndsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.EndsAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("format")
@@ -96827,7 +96827,7 @@ func (s *TechEvent) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("registration_ends_at")
-		s.RegistrationEndsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.RegistrationEndsAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		if s.CfpURL.Set {
@@ -96837,7 +96837,7 @@ func (s *TechEvent) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("cfp_ends_at")
-		s.CfpEndsAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CfpEndsAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		if s.Prize.Set {
@@ -96863,7 +96863,7 @@ func (s *TechEvent) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("closed_at")
-		s.ClosedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ClosedAt.Encode(e, json.EncodeDateTime)
 	}
 }
 
@@ -96994,7 +96994,7 @@ func (s *TechEvent) Decode(d *jx.Decoder) error {
 		case "starts_at":
 			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.StartsAt = v
 				if err != nil {
 					return err
@@ -97006,7 +97006,7 @@ func (s *TechEvent) Decode(d *jx.Decoder) error {
 		case "ends_at":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				if err := s.EndsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.EndsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -97058,7 +97058,7 @@ func (s *TechEvent) Decode(d *jx.Decoder) error {
 		case "registration_ends_at":
 			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
-				if err := s.RegistrationEndsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.RegistrationEndsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -97078,7 +97078,7 @@ func (s *TechEvent) Decode(d *jx.Decoder) error {
 		case "cfp_ends_at":
 			requiredBitSet[2] |= 1 << 0
 			if err := func() error {
-				if err := s.CfpEndsAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CfpEndsAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -97138,7 +97138,7 @@ func (s *TechEvent) Decode(d *jx.Decoder) error {
 		case "closed_at":
 			requiredBitSet[2] |= 1 << 5
 			if err := func() error {
-				if err := s.ClosedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ClosedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -97218,7 +97218,7 @@ func (s *TechEventSitemapEntry) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("lastmod")
-		json.EncodeTimeFormat(e, s.Lastmod, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.Lastmod)
 	}
 }
 
@@ -97251,7 +97251,7 @@ func (s *TechEventSitemapEntry) Decode(d *jx.Decoder) error {
 		case "lastmod":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.Lastmod = v
 				if err != nil {
 					return err
@@ -97453,7 +97453,7 @@ func (s *Thread) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -97573,7 +97573,7 @@ func (s *Thread) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -98170,7 +98170,7 @@ func (s *ThreadReply) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created_at")
-		json.EncodeTimeFormat(e, s.CreatedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.CreatedAt)
 	}
 }
 
@@ -98255,7 +98255,7 @@ func (s *ThreadReply) Decode(d *jx.Decoder) error {
 		case "created_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
 				if err != nil {
 					return err
@@ -98554,7 +98554,7 @@ func (s *TimelineEvent) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("occurred_at")
-		json.EncodeTimeFormat(e, s.OccurredAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.OccurredAt)
 	}
 	{
 		e.FieldStart("company_slug")
@@ -98677,7 +98677,7 @@ func (s *TimelineEvent) Decode(d *jx.Decoder) error {
 		case "occurred_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.OccurredAt = v
 				if err != nil {
 					return err
@@ -98816,11 +98816,11 @@ func (s *TimelineMeta) Encode(e *jx.Encoder) {
 func (s *TimelineMeta) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("from")
-		json.EncodeTimeFormat(e, s.From, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.From)
 	}
 	{
 		e.FieldStart("to")
-		json.EncodeTimeFormat(e, s.To, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.To)
 	}
 	{
 		e.FieldStart("count")
@@ -98846,7 +98846,7 @@ func (s *TimelineMeta) Decode(d *jx.Decoder) error {
 		case "from":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.From = v
 				if err != nil {
 					return err
@@ -98858,7 +98858,7 @@ func (s *TimelineMeta) Decode(d *jx.Decoder) error {
 		case "to":
 			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.To = v
 				if err != nil {
 					return err
@@ -99535,7 +99535,7 @@ func (s *TrackedJob) Encode(e *jx.Encoder) {
 func (s *TrackedJob) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("added_to_board_at")
-		s.AddedToBoardAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.AddedToBoardAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("id")
@@ -99557,15 +99557,15 @@ func (s *TrackedJob) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("viewed_at")
-		s.ViewedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.ViewedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("saved_at")
-		s.SavedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.SavedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("applied_at")
-		s.AppliedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.AppliedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("stage")
@@ -99581,7 +99581,7 @@ func (s *TrackedJob) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("last_activity_at")
-		s.LastActivityAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.LastActivityAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("days_silent")
@@ -99593,11 +99593,11 @@ func (s *TrackedJob) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("followed_up_at")
-		s.FollowedUpAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.FollowedUpAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		e.FieldStart("cv_opened_at")
-		s.CvOpenedAt.Encode(e, json.NewTimeEncoder("2006-01-02T15:04:05.999999999Z07:00"))
+		s.CvOpenedAt.Encode(e, json.EncodeDateTime)
 	}
 	{
 		if s.AutoApplyStatus.Set {
@@ -99639,7 +99639,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "added_to_board_at":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.AddedToBoardAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.AddedToBoardAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -99697,7 +99697,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "viewed_at":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				if err := s.ViewedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.ViewedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -99707,7 +99707,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "saved_at":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				if err := s.SavedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.SavedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -99717,7 +99717,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "applied_at":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				if err := s.AppliedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.AppliedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -99759,7 +99759,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "last_activity_at":
 			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
-				if err := s.LastActivityAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.LastActivityAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -99789,7 +99789,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "followed_up_at":
 			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
-				if err := s.FollowedUpAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.FollowedUpAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -99799,7 +99799,7 @@ func (s *TrackedJob) Decode(d *jx.Decoder) error {
 		case "cv_opened_at":
 			requiredBitSet[1] |= 1 << 7
 			if err := func() error {
-				if err := s.CvOpenedAt.Decode(d, json.NewTimeDecoder("2006-01-02T15:04:05.999999999Z07:00")); err != nil {
+				if err := s.CvOpenedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -103120,7 +103120,7 @@ func (s *Usage) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("resets_at")
-		json.EncodeTimeFormat(e, s.ResetsAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.ResetsAt)
 	}
 }
 
@@ -103192,7 +103192,7 @@ func (s *Usage) Decode(d *jx.Decoder) error {
 		case "resets_at":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.ResetsAt = v
 				if err != nil {
 					return err
@@ -104048,7 +104048,7 @@ func (s *WatchedCompany) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("added_at")
-		json.EncodeTimeFormat(e, s.AddedAt, "2006-01-02T15:04:05.999999999Z07:00")
+		json.EncodeDateTime(e, s.AddedAt)
 	}
 }
 
@@ -104094,7 +104094,7 @@ func (s *WatchedCompany) Decode(d *jx.Decoder) error {
 		case "added_at":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := json.DecodeTimeFormat(d, "2006-01-02T15:04:05.999999999Z07:00")
+				v, err := json.DecodeDateTime(d)
 				s.AddedAt = v
 				if err != nil {
 					return err
