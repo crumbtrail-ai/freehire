@@ -15,7 +15,6 @@ import (
 	"github.com/strelov1/freehire/internal/platform/json"
 
 	"github.com/strelov1/freehire/internal/api/apigen"
-	"github.com/strelov1/freehire/internal/identity/auth"
 	"github.com/strelov1/freehire/internal/job/jobview"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/pgconv"
@@ -393,12 +392,7 @@ func (h *companiesHandlers) GetCompany(c *fiber.Ctx) error {
 	referralAvailable, _ := h.queries.CompanyHasApprovedReferrer(c.Context(), slug)
 
 	view := companyViewFrom(company)
-	// The caller's own thumbs vote, overlaid only when signed in (OptionalAuth). Best-effort: an error leaves my_vote 0.
-	if userID, ok := auth.UserID(c); ok {
-		if mv, err := h.queries.GetCompanyVote(c.Context(), db.GetCompanyVoteParams{UserID: userID, CompanySlug: slug}); err == nil {
-			view.MyVote = int32(mv)
-		}
-	}
+
 
 	parent, subsidiaries := companyRelatives(c.Context(), h.queries, slug)
 

@@ -7,5 +7,7 @@
   "freshSecrets": [
     "JWT_SECRET"
   ],
-  "migrate": "/app/migrate"
+  "migrate": "/app/migrate",
+  "each": 1,
+  "stretches": 1
 }

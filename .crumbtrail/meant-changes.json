@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "meant": [
+    {
+      "because": "Reviewed: the vote on a company page is meant to be empty",
+      "at": {
+        "GET /api/v1/companies/*": [
+          "data.company.my_vote"
+        ]
+      }
+    }
+  ]
+}
