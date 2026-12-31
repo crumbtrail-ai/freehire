@@ -173,15 +173,17 @@ WHERE uj.user_id = $1
 -- or later: now, or in a stage_set from the ledger. Reading the current stage alone made
 -- an interview that ended in a rejection vanish from the interview rate.
 SELECT a.stage, count(*) AS count,
-       count(*) FILTER (WHERE a.stage IN ('interview', 'offer', 'accepted') OR EXISTS (
-           SELECT 1 FROM application_events ev
-            WHERE ev.application_id = a.id AND ev.kind = 'stage_set' AND ev.retracted_at IS NULL
-              AND ev.signal IN ('interview', 'offer', 'accepted'))) AS reached_interview,
-       count(*) FILTER (WHERE a.stage IN ('offer', 'accepted') OR EXISTS (
-           SELECT 1 FROM application_events ev
-            WHERE ev.application_id = a.id AND ev.kind = 'stage_set' AND ev.retracted_at IS NULL
-              AND ev.signal IN ('offer', 'accepted'))) AS reached_offer
+       count(*) FILTER (WHERE a.stage IN ('interview', 'offer', 'accepted') OR e.interview) AS reached_interview,
+       count(*) FILTER (WHERE a.stage IN ('offer', 'accepted') OR e.offer) AS reached_offer
 FROM applications a
+LEFT JOIN (
+    SELECT application_id,
+           bool_or(signal IN ('interview', 'offer', 'accepted')) AS interview,
+           bool_or(signal IN ('offer', 'accepted')) AS offer
+    FROM application_events
+    WHERE user_id = $1 AND kind = 'stage_set' AND retracted_at IS NULL
+    GROUP BY application_id
+) e ON e.application_id = a.id
 WHERE a.user_id = $1
   AND (a.applied_at IS NOT NULL OR a.stage IS NOT NULL)
 GROUP BY a.stage;
