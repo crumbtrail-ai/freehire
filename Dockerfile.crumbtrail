@@ -64,6 +64,10 @@ RUN apt-get update \
  && useradd --system --uid 65532 --gid nonroot --home-dir /app nonroot \
  && pdftotext -v
 COPY --from=build /out/covdata /src/deploy/selfhost/crumbtrail-files-ran.sh /app/
+# The worker beside the server gets its script from a folder of the host; a check has no such folder.
+COPY --from=build /src/deploy/selfhost/worker.sh /selfhost/worker.sh
+# Its first turn, which fills an empty installation, was done long ago.
+RUN mkdir -p /tmp/turns && touch /tmp/turns/.boards && chown -R nonroot:nonroot /tmp/turns
 COPY --from=build /out/hire /out/ingest /out/enrich /out/reindex /out/tg-ingest /out/tg-extract /out/backfill-derive /out/liveness /out/notify /out/import-collections /out/recount-companies /out/migrate /app/
 # The rest of the schedule, for a single-host installation (deploy/selfhost/worker.sh).
 COPY --from=build /out/add-board /out/search-drain /out/changes-webhook /out/message-notify /out/remind /out/nudge /out/mentorship-remind /out/embed /out/promote-copies /out/rollup-stats /out/rollup-facets /out/rollup-company /out/onboarding /out/reindex-companies /out/build-suggestions /out/cv-lifecycle-mail /app/
