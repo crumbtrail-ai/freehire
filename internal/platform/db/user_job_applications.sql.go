@@ -167,7 +167,7 @@ WITH app AS (
      WHERE ap.user_id = $2
        AND ap.job_id = $3::bigint
        AND ap.applied_at IS NOT NULL
-    RETURNING ap.id, ap.user_id, ap.company_slug, ap.role_title, ap.job_id, ap.applied_at, ap.stage, ap.notes, ap.followed_up_at, ap.created_at
+    RETURNING ap.id, ap.user_id, ap.company_slug, ap.role_title, ap.job_id, ap.applied_at, ap.stage, ap.notes, ap.followed_up_at, ap.created_at, ap.notes_updated_at
 ), event AS (
     UPDATE application_events e
        SET occurred_at = $1::timestamptz

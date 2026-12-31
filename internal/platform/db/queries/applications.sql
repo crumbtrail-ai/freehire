@@ -72,7 +72,9 @@ WITH prior AS (
 ), upd AS (
     UPDATE applications
        SET stage = COALESCE(sqlc.narg(stage), applications.stage),
-           notes = COALESCE(sqlc.narg(notes), applications.notes)
+           notes = COALESCE(sqlc.narg(notes), applications.notes),
+           notes_updated_at = CASE WHEN sqlc.narg(notes)::text IS DISTINCT FROM applications.notes AND sqlc.narg(notes)::text IS NOT NULL
+                                   THEN now() ELSE applications.notes_updated_at END
      WHERE applications.id = sqlc.arg(id) AND applications.user_id = sqlc.arg(user_id)
     RETURNING *
 ), event AS (

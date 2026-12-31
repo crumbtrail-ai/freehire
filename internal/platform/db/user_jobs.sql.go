@@ -15,7 +15,7 @@ const clearJobProgress = `-- name: ClearJobProgress :one
 WITH cleared AS (
     UPDATE applications SET stage = NULL, applied_at = NULL
     WHERE applications.user_id = $1 AND applications.job_id = $2
-    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at
+    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at, notes_updated_at
 )
 SELECT uj.user_id, uj.job_id, uj.viewed_at, c.applied_at, uj.saved_at,
        c.stage, c.notes, uj.dismissed_at, uj.vote, c.followed_up_at
@@ -399,7 +399,7 @@ WITH prior AS (
               WHEN applications.stage IS NULL OR applications.stage = 'preparing' THEN 'applied'
               ELSE applications.stage
           END
-    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at
+    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at, notes_updated_at
 ), bump AS (
     UPDATE jobs SET applied_count = applied_count + 1
     WHERE id = $2 AND NOT EXISTS (SELECT 1 FROM prior WHERE prior.applied_at IS NOT NULL)
@@ -637,12 +637,15 @@ WITH prior AS (
 ), upsert AS (
     -- applied_at is deliberately not set: setting a stage is not applying, and a
     -- record with no date reads as "tracked, not recorded as applied" (0065).
-    INSERT INTO applications (user_id, job_id, company_slug, role_title, stage, notes)
-    SELECT $1, $2::bigint, j.company_slug, j.title, $3, $4 FROM jobs j WHERE j.id = $2::bigint::bigint
+    INSERT INTO applications (user_id, job_id, company_slug, role_title, stage, notes, notes_updated_at)
+    SELECT $1, $2::bigint, j.company_slug, j.title, $3, $4,
+           CASE WHEN $4::text IS NOT NULL THEN now() END FROM jobs j WHERE j.id = $2::bigint::bigint
     ON CONFLICT (user_id, job_id) WHERE job_id IS NOT NULL
     DO UPDATE SET stage = COALESCE(EXCLUDED.stage, applications.stage),
-                  notes = COALESCE(EXCLUDED.notes, applications.notes)
-    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at
+                  notes = COALESCE(EXCLUDED.notes, applications.notes),
+                  notes_updated_at = CASE WHEN EXCLUDED.notes IS DISTINCT FROM applications.notes AND EXCLUDED.notes IS NOT NULL
+                                          THEN now() ELSE applications.notes_updated_at END
+    RETURNING id, user_id, company_slug, role_title, job_id, applied_at, stage, notes, followed_up_at, created_at, notes_updated_at
 ), event AS (
     -- The event names the application, like every other kind does. Resolved through the
     -- posting because that is the link the caller has, and soundly so: this runs at write

@@ -94,6 +94,8 @@ type Application struct {
 	Notes        pgtype.Text        `json:"notes"`
 	FollowedUpAt pgtype.Timestamptz `json:"followed_up_at"`
 	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+	// When notes last changed. NULL when never, or before migration 0361.
+	NotesUpdatedAt pgtype.Timestamptz `json:"notes_updated_at"`
 }
 
 type ApplicationDigestDelivery struct {
