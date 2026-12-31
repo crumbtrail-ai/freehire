@@ -230,7 +230,7 @@ func Register(app *fiber.App, cfg Config) {
 	// Reads the same saved profile as the assistant, so a profile-seeded search and a
 	// profile-aware conversation agree.
 	intentH := newIntentHandlers(llmBinding{client: cmp.Or(cfg.SearchIntentLLM, cfg.LLM), keys: llmKeys})
-	companiesH := newCompaniesHandlers(queries, companySearch)
+	companiesH := newCompaniesHandlers(queries, companySearch, cfg.Cache)
 	geoH := jobs.NewGeoHandlers()
 	titleH := jobs.NewTitleHandlers()
 	// One reminder service, handed to tracking as its Reminders port and kept by the tracking

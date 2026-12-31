@@ -400,7 +400,7 @@ func TestCompanySubindustriesEndpoint(t *testing.T) {
 	seed("diagco", "Diagnostics")
 	seed("plainco", nil) // NULL — excluded from the vocabulary
 
-	h := newCompaniesHandlers(db.New(pool), nil)
+	h := newCompaniesHandlers(db.New(pool), nil, nil)
 	app := fiber.New(fiber.Config{ErrorHandler: RenderError})
 	mountCompaniesContract(app, h)
 

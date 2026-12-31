@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/url"
 	"strconv"
@@ -17,6 +18,7 @@ import (
 	"github.com/strelov1/freehire/internal/api/apigen"
 	"github.com/strelov1/freehire/internal/identity/auth"
 	"github.com/strelov1/freehire/internal/job/jobview"
+	"github.com/strelov1/freehire/internal/platform/cache"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/pgconv"
 	"github.com/strelov1/freehire/internal/search/search"
@@ -31,13 +33,19 @@ type companiesHandlers struct {
 	companySearch companySearcher
 	// subindustries holds the vocabulary CompanySubindustries serves.
 	subindustries subindustryCache
+	// pages holds whole company pages for companyPageTTL. Nil in tests: every read goes to the database.
+	pages cache.Cache
 }
 
-func newCompaniesHandlers(queries *db.Queries, companySearch companySearcher) *companiesHandlers {
+// companyPageTTL is how long a company page is served without asking the database again.
+const companyPageTTL = time.Minute
+
+func newCompaniesHandlers(queries *db.Queries, companySearch companySearcher, pages cache.Cache) *companiesHandlers {
 	return &companiesHandlers{
 		queries:       queries,
 		companySearch: companySearch,
 		subindustries: subindustryCache{load: queries.CompanySubindustries, now: time.Now},
+		pages:         pages,
 	}
 }
 
@@ -369,6 +377,13 @@ func (h *companiesHandlers) GetCompany(c *fiber.Ctx) error {
 		return err
 	}
 
+	pageKey := fmt.Sprintf("company-page:%s:%d:%d", slug, limit, offset)
+	if h.pages != nil {
+		if page, found, err := cache.GetJSON[companyDetailResponse](c.Context(), h.pages, pageKey); err == nil && found {
+			return c.JSON(fiber.Map{"data": page})
+		}
+	}
+
 	company, redirected, err := h.lookupCompany(c, slug)
 	if err != nil || redirected {
 		return err
@@ -402,7 +417,7 @@ func (h *companiesHandlers) GetCompany(c *fiber.Ctx) error {
 
 	parent, subsidiaries := companyRelatives(c.Context(), h.queries, slug)
 
-	return c.JSON(fiber.Map{"data": companyDetailResponse{
+	page := companyDetailResponse{
 		Company:           view,
 		Jobs:              views,
 		ReferralAvailable: referralAvailable,
@@ -410,7 +425,11 @@ func (h *companiesHandlers) GetCompany(c *fiber.Ctx) error {
 		Response:          companyResponseRate(c.Context(), h.queries, slug),
 		Parent:            parent,
 		Subsidiaries:      subsidiaries,
-	}})
+	}
+	if h.pages != nil {
+		_ = cache.SetJSON(c.Context(), h.pages, pageKey, page, companyPageTTL) // best effort: the page is right without it
+	}
+	return c.JSON(fiber.Map{"data": page})
 }
 
 // closedJobsWindow bounds how deep the Closed tab may page (offset+limit), far tighter than maxPageWindow: each skipped
